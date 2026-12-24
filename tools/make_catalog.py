@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -285,7 +286,18 @@ def make_items() -> list[dict]:
     # Only the generated item JSON goes, and its directory only if then empty.
     keep = {zone_id(z) for z in ZONES}
     for f in sorted((CATALOG / COLL).glob("zone-*/zone-*.json")):
-        if f.parent.name not in keep and f.stem == f.parent.name:
+        if f.parent.name in keep or f.stem != f.parent.name:
+            continue
+        if not re.fullmatch(r"zone-\d\d[ns]", f.stem):
+            continue
+        try:
+            doc = json.loads(f.read_text())
+        except ValueError:
+            continue
+        data_href = doc.get("assets", {}).get("data", {}).get("href", "")
+        zone = f.stem[5:].upper()
+        if (doc.get("id") == f.stem and doc.get("collection") == COLL
+                and data_href.endswith(f"/index/zone={zone}/items.parquet")):
             f.unlink()
             print(f"removed {f.relative_to(CATALOG)}: its zone is no longer in the index")
             if not any(f.parent.iterdir()):

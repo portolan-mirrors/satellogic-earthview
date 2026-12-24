@@ -216,10 +216,11 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     if set(gone) - accepted:
         raise SystemExit(
             f"zones {sorted(set(gone) - accepted)} are no longer in the publisher's STAC. "
-            "Follow 'How this mirror stays current' in README.md: if 11N is among them, "
-            "rewrite its README example and recipes first; then delete each zone's "
-            "earthview/index/zone=<Z>/ and earthview/zone-<z>/ prefixes from the bucket "
-            "and rerun with --accept-removed-zones naming them.")
+            "Follow 'How this mirror stays current' in README.md: first edit and merge "
+            "every recipe in catalog/**/AGENTS.md that queries these zones (for 11N also "
+            "coll_readme() and the 11N guard in main() of tools/make_catalog.py); then "
+            "delete each zone's earthview/index/zone=<Z>/ and earthview/zone-<z>/ prefixes "
+            "from the bucket and rerun with --accept-removed-zones naming them.")
     if a.dry_run:
         output(changed="dry-run")
         return 0
