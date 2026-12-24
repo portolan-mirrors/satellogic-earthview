@@ -19,6 +19,9 @@ from pathlib import Path
 
 import duckdb
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from zone_times import zone_updated  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 data = Path(sys.argv[1])
 index = data / "earthview" / "index"
@@ -109,9 +112,7 @@ for z, n, r, x0, y0, x1, y1, t0, t1, epsg in rows("""
         "start": t0.isoformat(), "end": t1.isoformat(), "epsg": sorted(epsg),
         "file_size": f.stat().st_size, "file_checksum": multihash(f), "row_groups": rg,
     }
-    old = previous.get(z, {})
-    same = old.get("file_checksum") == zones[z]["file_checksum"]
-    zones[z]["updated"] = old.get("updated", s["synced"]) if same else s["synced"]
+    zones[z]["updated"] = zone_updated(previous.get(z, {}), zones[z]["file_checksum"], s["synced"])
 s["zones"] = zones
 s["index_bytes"] = sum(z["file_size"] for z in zones.values())
 

@@ -97,6 +97,7 @@ python3 tests/run_all.py
 | `test_build_index.py` | `tools/build_index.py` keeps values, partitions every item, and rejects bad input, on a fixture |
 | `test_sync.py` | `tools/sync.py` probes, diffs, reuses partitions and stages uploads as documented, offline |
 | `test_frame.py` | The thumbnail frame stays inside the world and keeps its shape at the edges |
+| `test_zone_updated.py` | Zone items keep their time across syncs unless their partition changed |
 
 CI sets `CI_LIGHT=1`, which skips data hrefs and the query check. The weekly `docs-check`
 workflow runs the query check against the published bucket.
