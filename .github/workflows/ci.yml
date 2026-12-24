@@ -29,9 +29,10 @@ jobs:
         run: |
           python -m pip install 'rashid>=0.5.2,<0.6.0'
           # tests/test_build_index.py runs tools/build_index.py on a fixture.
-          # gpio pins an older duckdb, so it gets its own tool environment.
+          # gpio pins an older duckdb, so it gets its own tool environment, on
+          # Python 3.12: that duckdb has no wheel for 3.15 and builds from source.
           python -m pip install duckdb==2.0.1 uv
-          uv tool install geoparquet-io==1.8.0
+          uv tool install --python 3.12 geoparquet-io==1.8.0
           npm install --global stac-node-validator@2.0.0
 
       - name: Lint the tooling

@@ -1,0 +1,57 @@
+{
+  "schema": "catalog-grader-report/1",
+  "catalog": "/home/ubuntu/satellogic-earthview/catalog",
+  "repo": "/home/ubuntu/satellogic-earthview",
+  "grade": "A",
+  "complete": true,
+  "incomplete_reasons": [],
+  "ceiling": {"grade": "none", "reason": "rashid 0.5.2 passed with 0 errors and 1 warning (PTL-CAT-001)."},
+  "invented_claims": 0,
+  "areas": {
+    "machine-contract": {"grade": "B", "summary": "rashid: 0 errors, 1 warning (PTL-CAT-001, 69 zone items in one collection, recorded in docs/conformance.md). All 24 columns described; coded values explained."},
+    "honesty": {"grade": "A", "summary": "Counts come from stats.json; both claim checks hold with IS DISTINCT FROM; the release-post sizes are quoted in full; first-build checks are dated and separated from sync behaviour."},
+    "documentation": {"grade": "A", "summary": "README covers data, creator, count, vintage, schema, quickstart, uses, non-uses, limitations, provenance and sync; AGENTS.md covers join keys, CRS, quirks, recipes, related."},
+    "access": {"grade": "A", "summary": "8 of 8 code blocks ran against published URLs, including the s3 partition glob across all 69 zones."},
+    "visuals": {"grade": "A", "summary": "Thumbnail passes the six visual checks (viewed); three described, data-driven styles with a default; month labels all hold tiles; tiles start at z0."},
+    "organization": {"grade": "A", "summary": "One collection for one dataset; zone partitions as items; short lowercase ids."},
+    "maintenance": {"grade": "A", "summary": "updated is the STAC read for the published build; via and canonical name upstream pages; contact email; navigation links; GitHub links now resolve. Weekly sync documented."},
+    "concision": {"grade": "A", "summary": "Each fact once; AGENTS.md defers counts to the JSON; no filler."}
+  },
+  "a_requirements": {
+    "met": true,
+    "requirements": {
+      "git": {"met": true, "evidence": "facts.repo.vcs_link_matches_remote is true; tools/ builds catalog/; main pushed at 0aa145d."},
+      "ci": {"met": true, "evidence": "ci.yml runs run_all.py (rashid, stac-node-validator) on pull_request; docs-check.yml runs test_queries.py on the bucket weekly."},
+      "logo": {"met": true, "evidence": "icon.png 64x64 decodes and is clear at small size (viewed)."},
+      "registry": {"met": true, "evidence": "Submission review: waived."}
+    }
+  },
+  "a_plus": {
+    "awarded": false,
+    "requirements": {
+      "rashid-clean": {"met": false, "evidence": "1 warning, PTL-CAT-001."},
+      "candid": {"met": false, "evidence": "Uses, non-uses and biases are stated; no quantified accuracy exists for this data."},
+      "narrative": {"met": true, "evidence": "'What the data shows' explains customer-driven coverage, revisits and cloud selection."},
+      "experience": {"met": true, "evidence": "Three styles show coverage, month and off-nadir; the s3 glob recipe runs."}
+    }
+  },
+  "computation": [
+    "Step 1: rashid 0 errors, ceiling none.",
+    "Step 2: machine-contract B; honesty, documentation, access, visuals, organization, maintenance, concision A.",
+    "Step 3: lowest area B; all 7 other areas are A, so raise one step: A.",
+    "Step 4: no invented claims: A.",
+    "Step 5: no ceiling: A.",
+    "Step 6: every A requirement met: A.",
+    "Step 7: rashid-clean and candid not met: A."
+  ],
+  "findings": [
+    {"id": "F1", "area": "machine-contract", "severity": "minor", "kind": "other", "where": {"node": "earthview", "file": "catalog/earthview/collection.json", "line": null}, "quote": null, "fact": "/rashid/by_rule/0", "evidence": "PTL-CAT-001: 69 zone items with no subcatalog. They are partitions of one table and STAC cannot group a collection's items.", "fix": "None planned; recorded in docs/conformance.md."}
+  ],
+  "checked": {
+    "collections_read": [".", "earthview"],
+    "claims_checked": 20,
+    "unverified": [
+      {"quote": "coverage.pmtiles", "where": {"node": "earthview", "file": "catalog/earthview/collection.json", "line": null}, "reason": "Not in the local tree by design; the published object answers 200 with CORS."}
+    ]
+  }
+}
