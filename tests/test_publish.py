@@ -238,6 +238,9 @@ else:
         )
         os.environ["AWS_CONFIG_FILE"] = str(conf)
         os.environ.pop("AWS_PROFILE", None)
+        # Ambient keys would make aws_session drop the profile; the checks
+        # below are about the profile, so keep the caller's keys aside.
+        saved = os.environ.pop("AWS_ACCESS_KEY_ID", None)
 
         named = aws_session({"profile": "a-profile", "region": "us-west-2"})
         check(named.profile_name == "a-profile", "profile reaches the session")
@@ -254,6 +257,15 @@ else:
 
         empty = aws_session({"profile": "", "region": ""})
         check(empty.profile_name == "default", "an empty profile is no profile")
+
+        # In CI the assumed role arrives as environment keys, and they win.
+        os.environ["AWS_ACCESS_KEY_ID"] = "AKIAEXAMPLE"
+        env = aws_session({"profile": "a-profile", "region": "us-west-2"})
+        check(env.profile_name == "default", "environment keys win over the profile")
+        if saved is None:
+            os.environ.pop("AWS_ACCESS_KEY_ID")
+        else:
+            os.environ["AWS_ACCESS_KEY_ID"] = saved
 
 # Reporting happens once, at the very end of the file, so every check below
 # is covered too.

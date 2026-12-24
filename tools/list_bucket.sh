@@ -32,6 +32,12 @@ xargs -P 12 -I{} "$0" --zone {} "$tmp" < "$tmp/zones.txt"
 # Keep the previous listing until the new one is in place.
 # The backup path is new and unique to this run, so nothing else is moved
 # into it or deleted with it. A failed install puts the old listing back.
+# Check ownership again at the swap: the directory may have appeared while
+# the listing ran. This script is not meant to run twice at once.
+if [ -e "$out" ] && [ ! -e "$out/.earthview-listing" ]; then
+  echo "$out appeared during the listing and is not ours; the new listing is in $tmp" >&2
+  exit 1
+fi
 if [ -e "$out" ]; then
   old=$(mktemp -d "$out.old.XXXXXX")
   mv "$out" "$old/listing"

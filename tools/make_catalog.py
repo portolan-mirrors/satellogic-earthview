@@ -665,8 +665,8 @@ last sync, kept in the repository as `tools/upstream.json`. When nothing moved, 
 there. When a day catalog is new or changed, it lists every item again and compares each
 UTM zone's item hrefs. It rebuilds only the zones whose items changed, regenerates the
 coverage map, the counts and this README, runs the same checks as a pull request, and
-publishes the data before the metadata. A failed run publishes nothing and opens an issue
-in the [source repository]({REPO}/issues). An item JSON edited in place under the same
+publishes the data before the metadata. A run that fails before the upload publishes
+nothing. Either way a failed run opens an issue in the [source repository]({REPO}/issues). An item JSON edited in place under the same
 href, with no change to its day catalog, is not detected.
 
 ## License and citation

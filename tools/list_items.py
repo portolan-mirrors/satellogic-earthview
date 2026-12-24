@@ -50,8 +50,12 @@ if (out / "manifest.json").exists():
 etags = {}
 
 
+def day_file(u: str) -> Path:
+    return out / f"day-{u.rstrip('/').split('/')[-2]}.json"
+
+
 def fetch_day(url: str) -> list[str]:
-    path = out / f"day-{url.rstrip('/').split('/')[-2]}.json"
+    path = day_file(url)
     req = urllib.request.Request(url)
     if path.exists() and url in old:
         req.add_header("If-None-Match", old[url])
@@ -76,11 +80,10 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 if len(hrefs) != len(set(hrefs)):
     raise SystemExit("an item is linked from more than one day catalog")
 hrefs.sort()
-# A day file from an earlier traversal that the STAC no longer links goes.
-linked = {f"day-{u.rstrip('/').split('/')[-2]}.json" for u in days}
-for f in out.glob("day-*.json"):
-    if f.name not in linked:
-        f.unlink()
+# A day file that an earlier traversal recorded and the STAC no longer links
+# goes. Only files the previous manifest names are removed.
+for u in set(old) - set(days):
+    day_file(u).unlink(missing_ok=True)
 zones = defaultdict(list)
 for h in hrefs:
     zones[h.split("/zone=")[1].split("/")[0]].append(h)

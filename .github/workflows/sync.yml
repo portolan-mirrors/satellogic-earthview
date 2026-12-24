@@ -20,6 +20,9 @@ on:
       force_zones:
         description: "Comma-separated UTM zones to rebuild even if unchanged, e.g. 43S"
         default: ""
+      accept_removed_zones:
+        description: "Zones gone upstream whose partitions you already deleted from the bucket"
+        default: ""
       dry_run:
         description: "Report what changed and stop before building"
         type: boolean
@@ -52,7 +55,10 @@ jobs:
         id: probe
         env:
           FORCE_ZONES: ${{ inputs.force_zones }}
-        run: python3 tools/sync.py --probe-only --force-zones "$FORCE_ZONES"
+          ACCEPT_REMOVED: ${{ inputs.accept_removed_zones }}
+        run: >-
+          python3 tools/sync.py --probe-only --force-zones "$FORCE_ZONES"
+          --accept-removed-zones "$ACCEPT_REMOVED"
 
       # GitHub disables a schedule after 60 days with no repository activity,
       # and a frozen archive gives the job nothing to commit. Re-enabling the
@@ -111,9 +117,10 @@ jobs:
         env:
           EARTHVIEW_DUCKDB_MEMORY: 10GB
           FORCE_ZONES: ${{ inputs.force_zones }}
+          ACCEPT_REMOVED: ${{ inputs.accept_removed_zones }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          args=(--force-zones "$FORCE_ZONES")
+          args=(--force-zones "$FORCE_ZONES" --accept-removed-zones "$ACCEPT_REMOVED")
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           python3 tools/sync.py "${args[@]}"
 
@@ -134,17 +141,19 @@ jobs:
           role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
           aws-region: us-west-2
 
-      - name: Upload the data, then the metadata
-        if: steps.sync.outputs.changed == 'true'
-        run: python3 tools/upload_data.py --confirm && python3 tools/publish.py --confirm
-
-      - name: Run the documented queries against the bucket
+      # Only what this run rebuilt, from tools/sync.py's hard-linked tree, and
+      # with --force: a rebuilt partition can keep its size, and the uploader
+      # skips a multipart object of unchanged size.
+      - name: Upload the rebuilt data, then the metadata
         if: steps.sync.outputs.changed == 'true'
         env:
-          CI_LIGHT: "1"
-          EARTHVIEW_QUERY_REMOTE: "1"
-        run: python3 tests/test_queries.py
+          CHANGED_DIR: ${{ steps.sync.outputs.changed_dir }}
+        run: |
+          python3 tools/upload_data.py --confirm --force --data-dir "$CHANGED_DIR"
+          python3 tools/publish.py --confirm
 
+      # Straight after the publish, so a later failure cannot lose the
+      # metadata that now matches the bucket.
       - name: Keep the regenerated metadata
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'state-only'
         uses: actions/upload-artifact@v4
@@ -177,8 +186,29 @@ jobs:
           git commit -m "chore(sync): update from the publisher's STAC (run ${{ github.run_id }})"
           git push
 
+  # After the commit, so a failed check here leaves git matching the bucket.
+  verify:
+    needs: commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Run the documented queries against the bucket
+        env:
+          CI_LIGHT: "1"
+          EARTHVIEW_QUERY_REMOTE: "1"
+        run: |
+          python -m pip install duckdb==2.0.1
+          python3 tests/test_queries.py
+
   report:
-    needs: [probe, rebuild, commit]
+    needs: [probe, rebuild, commit, verify]
     if: failure()
     runs-on: ubuntu-latest
     permissions:

@@ -89,7 +89,10 @@ def main() -> int:
                    if "style" in x["roles"] and "default" in x["roles"])
     style = json.loads((COLL / default["href"]).read_text())
     pmtiles = (a.data_dir / "earthview" / "coverage.pmtiles").resolve()
-    head = pmtiles.read_bytes()[:127]
+    with pmtiles.open("rb") as f:
+        head = f.read(127)
+    if len(head) < 127 or head[:7] != b"PMTiles":
+        raise SystemExit(f"{pmtiles} is not a PMTiles v3 archive")
     src = {"type": "vector", "tiles": [f"pmtiles://{pmtiles}/{{z}}/{{x}}/{{y}}"],
            "minzoom": head[100], "maxzoom": head[101]}
     white = {"id": "background", "type": "background", "paint": {"background-color": "#ffffff"}}

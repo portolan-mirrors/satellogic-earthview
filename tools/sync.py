@@ -16,7 +16,8 @@ the first that finds nothing to do.
    tools/list_items.py and compare each zone's count and href hash with the
    state. The changed zones are the ones whose hash differs, plus new zones.
    A zone that disappears stops the run: removing a published partition needs
-   a maintainer, because the uploaders never delete.
+   a maintainer, because the uploaders never delete. After deleting it, rerun
+   with --accept-removed-zones.
 3. Rebuild. Fetch the item JSON of the changed zones only and build their
    partitions with tools/build_index.py. Download every other zone's published
    partition and check it against the checksum in tools/stats.json.
@@ -24,8 +25,12 @@ the first that finds nothing to do.
    thumbnail (when a chiitiler server answers on --port; otherwise the
    previous thumbnail stays). Run the catalog gates and the documented
    queries against the rebuilt data.
-5. Write tools/upstream.json. Publishing and committing are separate steps in
-   .github/workflows/sync.yml, so a failed gate publishes nothing.
+5. Hard-link the rebuilt partitions and the coverage tiles into
+   <work>/changed, for an upload with --force, and write tools/upstream.json.
+   Publishing and committing are separate steps in .github/workflows/sync.yml,
+   so a failed gate publishes nothing. A failure during or after the upload
+   can leave the bucket ahead of git; see "How this mirror stays current" in
+   README.md for the recovery.
 
 An item JSON the publisher edits in place, under the same href and in a day
 catalog whose ETag does not move, is not detected. The day catalog is a static
@@ -117,21 +122,66 @@ def download(zone: str, dst: Path, checksum: str) -> None:
     tmp.replace(dst)
 
 
-def main() -> int:
+def parse_zones(text: str) -> set[str]:
+    """--force-zones and --accept-removed-zones: comma-separated, spaces allowed."""
+    zones = {z.strip().upper() for z in text.split(",") if z.strip()}
+    bad = sorted(z for z in zones if not (len(z) == 3 and z[:2].isdigit() and z[2] in "NS"))
+    if bad:
+        raise SystemExit(f"not a UTM zone like 11N or 43S: {bad}")
+    return zones
+
+
+def thumbnail(data: Path, port: int) -> None:
+    try:
+        urllib.request.urlopen(f"http://localhost:{port}/health", timeout=5)
+    except OSError:
+        print(f"thumbnail: no chiitiler on port {port}; the previous image stays")
+        return
+    try:
+        run(PY, TOOLS / "render_thumbnail.py", data, "--port", port)
+        run(PY, TOOLS / "make_catalog.py")
+    except subprocess.CalledProcessError:
+        print("thumbnail: the render failed its gate; the previous image stays")
+
+
+def stage_changed(data: Path, changed_dir: Path, zones: list[str]) -> None:
+    """Hard-link what this run rebuilt into its own tree, for a forced upload.
+
+    The uploader skips a multipart object whose size matches, so a rebuilt
+    file of unchanged size would not upload. The workflow uploads this tree
+    with --force instead: every file in it is new, and nothing else is in it.
+    """
+    shutil.rmtree(changed_dir, ignore_errors=True)
+    rel = [Path("earthview/coverage.pmtiles")] + [
+        Path(f"earthview/index/zone={z}/items.parquet") for z in zones]
+    for r in rel:
+        (changed_dir / r).parent.mkdir(parents=True, exist_ok=True)
+        os.link(data / r, changed_dir / r)
+
+
+def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--probe-only", action="store_true",
                     help="step 1 only: report whether any day catalog changed")
     ap.add_argument("--dry-run", action="store_true",
                     help="steps 1 and 2: report which zones changed, build nothing")
     ap.add_argument("--force-zones", default="", help="comma-separated zones to rebuild anyway")
+    ap.add_argument("--accept-removed-zones", default="",
+                    help="zones that left the publisher's STAC and whose partitions the "
+                         "maintainer has already deleted from the bucket")
     ap.add_argument("--port", type=int, default=13601, help="chiitiler port for the thumbnail")
-    a = ap.parse_args()
-    sys.path.insert(0, str(TOOLS))
-    from publish import load_config
-    data = (ROOT / load_config(ROOT / "catalog.publish.yaml")["data_dir"]).resolve()
+    a = ap.parse_args(argv)
+    if data is None:
+        sys.path.insert(0, str(TOOLS))
+        from publish import load_config
+        data = (ROOT / load_config(ROOT / "catalog.publish.yaml")["data_dir"]).resolve()
     work = data.parent
     state = json.loads(STATE.read_text())
-    forced = {z for z in a.force_zones.split(",") if z}
+    forced = parse_zones(a.force_zones)
+    accepted = parse_zones(a.accept_removed_zones)
+    unknown = sorted(forced - set(state["zones"]))
+    if unknown:
+        raise SystemExit(f"--force-zones names zones the catalog does not hold: {unknown}")
 
     # 1. Probe.
     etags = probe(state)
@@ -140,7 +190,7 @@ def main() -> int:
     moved = sorted(u for u in etags if u in state["etags"] and etags[u] != state["etags"][u])
     print(f"probe: {len(etags)} day catalogs; {len(added)} new, {len(removed)} gone, "
           f"{len(moved)} with a new ETag")
-    if not (added or removed or moved or forced):
+    if not (added or removed or moved or forced or accepted):
         print("nothing changed upstream")
         output(changed="false")
         return 0
@@ -154,33 +204,40 @@ def main() -> int:
     manifest = json.loads((days / "manifest.json").read_text())
     old, new = state["zones"], manifest["zones"]
     gone = sorted(set(old) - set(new))
-    changed = sorted({z for z in new if old.get(z) != new[z]} | (forced & set(new)))
+    changed = sorted({z for z in new if old.get(z) != new[z]} | forced)
     print(f"diff: {len(changed)} zones to rebuild {changed}; {len(gone)} zones gone {gone}")
-    if gone:
-        raise SystemExit(f"zones {gone} are no longer in the publisher's STAC. Remove their "
-                         "partitions from the bucket by hand, then rerun.")
+    if set(gone) - accepted:
+        raise SystemExit(
+            f"zones {sorted(set(gone) - accepted)} are no longer in the publisher's STAC. "
+            "Delete each one's earthview/index/zone=<Z>/ prefix from the bucket by hand, "
+            "then rerun with --accept-removed-zones naming them.")
     if a.dry_run:
         output(changed="dry-run")
         return 0
-    if not changed:
+    stats = json.loads(STATS.read_text())
+    if not (changed or gone) and manifest["day_catalogs"] == stats["day_catalogs"]:
         # Day catalogs were rewritten with the same items. Record the new ETags
         # so the next probe is quiet, and publish nothing.
         STATE.write_text(json.dumps(manifest, indent=1) + "\n")
         print("no zone changed; tools/upstream.json records the new ETags")
         output(changed="state-only")
         return 0
+    # Otherwise a zone changed or went, or the day-catalog count the README
+    # states moved. The last needs new metadata but no partition rebuild.
 
     # 3. Rebuild the changed zones; download the rest.
     index = data / "earthview" / "index"
-    stats = json.loads(STATS.read_text())
     for d in ("sync-items", "sync-build", "sync-index", "build"):
         shutil.rmtree(work / d, ignore_errors=True)
-    hrefs = [h for h in (days / "item_hrefs.txt").read_text().split()
-             if h.split("/zone=")[1].split("/")[0] in changed]
-    (work / "sync-hrefs.txt").write_text("\n".join(hrefs) + "\n")
-    run(PY, TOOLS / "fetch_items.py", work / "sync-hrefs.txt", work / "sync-items")
-    run(PY, TOOLS / "build_index.py", work / "sync-items", work / "sync-build",
-        work / "sync-index", work / "sync-hrefs.txt")
+    for z in gone:
+        shutil.rmtree(index / f"zone={z}", ignore_errors=True)
+    if changed:
+        hrefs = [h for h in (days / "item_hrefs.txt").read_text().split()
+                 if h.split("/zone=")[1].split("/")[0] in changed]
+        (work / "sync-hrefs.txt").write_text("\n".join(hrefs) + "\n")
+        run(PY, TOOLS / "fetch_items.py", work / "sync-hrefs.txt", work / "sync-items")
+        run(PY, TOOLS / "build_index.py", work / "sync-items", work / "sync-build",
+            work / "sync-index", work / "sync-hrefs.txt")
     for z in new:
         dst = index / f"zone={z}" / "items.parquet"
         if z in changed:
@@ -194,26 +251,15 @@ def main() -> int:
     run(PY, TOOLS / "build_coverage.py", data, work / "build")
     run(PY, TOOLS / "compute_stats.py", data, days)
     run(PY, TOOLS / "make_catalog.py")
-    try:
-        urllib.request.urlopen(f"http://localhost:{a.port}/health", timeout=5)
-        up = True
-    except OSError:
-        up = False
-    if up:
-        try:
-            run(PY, TOOLS / "render_thumbnail.py", data, "--port", a.port)
-            run(PY, TOOLS / "make_catalog.py")
-        except subprocess.CalledProcessError:
-            print("thumbnail: the render failed its gate; the previous image stays")
-    else:
-        print(f"thumbnail: no chiitiler on port {a.port}; the previous image stays")
+    thumbnail(data, a.port)
     run(PY, ROOT / "tests" / "run_all.py", CI_LIGHT=1)
     run(PY, ROOT / "tests" / "test_queries.py", EARTHVIEW_QUERY_LOCAL=1)
+    stage_changed(data, work / "changed", changed)
 
     # 5. Record the state this catalog now reflects.
     STATE.write_text(json.dumps(manifest, indent=1) + "\n")
-    print(f"rebuilt zones {changed}; publish with tools/upload_data.py, then tools/publish.py")
-    output(changed="true", zones=",".join(changed))
+    print(f"rebuilt zones {changed}; upload {work / 'changed'} with --force, then publish")
+    output(changed="true", zones=",".join(changed), changed_dir=str(work / "changed"))
     return 0
 
 
