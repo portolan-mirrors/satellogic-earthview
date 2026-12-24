@@ -98,7 +98,10 @@ jobs:
           uv tool install --python 3.12 geoparquet-io==1.8.0
           npm install --global stac-node-validator@2.0.0
           sudo apt-get update -q && sudo apt-get install -y -q build-essential libsqlite3-dev zlib1g-dev
-          git clone -q --depth 1 --branch 2.82.0 https://github.com/felt/tippecanoe /tmp/tippecanoe
+          # v2.82.0 has no tag upstream (the newest tag is 2.79.0); pin its commit.
+          git clone -q https://github.com/felt/tippecanoe /tmp/tippecanoe
+          git -C /tmp/tippecanoe checkout -q a888304b19cf1ed144341a8218a9421f47248d4e
+          grep -q '"v2.82.0"' /tmp/tippecanoe/version.hpp
           make -C /tmp/tippecanoe -j4 tippecanoe && sudo cp /tmp/tippecanoe/tippecanoe /usr/local/bin/
 
       # The thumbnail renderer. tools/sync.py keeps the previous image when
