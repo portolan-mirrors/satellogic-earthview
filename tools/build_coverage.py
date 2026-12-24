@@ -43,11 +43,21 @@ def multihash(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return "1220" + h.hexdigest()
+
+
+def index_checksums() -> dict[str, str]:
+    return {f.parent.name.split("=")[1]: multihash(f)
+            for f in sorted((data / "earthview" / "index").glob("zone=*/items.parquet"))}
+
+
 out = data / "earthview" / "coverage.pmtiles"
 TILE_KM2 = 0.384 * 0.384  # one 384 x 384 px tile at 1 m GSD
 CELLS = [(1.0, 0, 3), (0.1, 4, 9)]
 LOC_MIN, LOC_MAX = 10, 13
 
+# Taken before the read and checked after it, so a partition replaced while
+# DuckDB reads cannot be recorded as the input.
+before = index_checksums()
 con = duckdb.connect()
 con.execute(f"SET threads=16; SET memory_limit='{MEM}'; SET TimeZone = 'UTC'")
 con.execute("INSTALL spatial; LOAD spatial")
@@ -77,8 +87,9 @@ con.execute("""
 # coverage archive left over from an older index.
 stats = {"locations": con.execute("SELECT count(*) FROM locations").fetchone()[0], "cells": {},
          "tiles": con.execute("SELECT count(*) FROM tiles").fetchone()[0],
-         "index_checksums": {f.parent.name.split("=")[1]: multihash(f)
-                             for f in sorted((data / "earthview" / "index").glob("zone=*/items.parquet"))}}
+         "index_checksums": before}
+if index_checksums() != before:
+    raise SystemExit("a partition changed while the coverage read the index; run again")
 
 
 def write(path: Path, sql: str, layer: str, zmin: int, zmax: int) -> int:

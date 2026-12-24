@@ -90,6 +90,7 @@ class Env:
             st = json.loads(self.stats_path.read_text())
             self.stats_path.write_text(json.dumps({**st, "day_catalogs": 99}))
         elif name == "build_coverage.py":
+            self.coverage_work = Path(args[3])
             f = self.data / "earthview" / "coverage.pmtiles"
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(b"PMTiles")
@@ -133,7 +134,13 @@ def main() -> int:
         (tmp / "one").mkdir()
         new = {"11N": zone_entry("11N", 3), "43S": zone_entry("43S", 1)}
         e = Env(tmp / "one", zones, new, etag='"b"')
+        # The full rebuild's scratch directory is not the sync's to clear.
+        keep = e.data.parent / "build" / "build.duckdb"
+        keep.parent.mkdir(parents=True)
+        keep.write_text("full rebuild")
         code, out = e.go()
+        check(keep.exists(), "the sync cleared <work>/build")
+        check(e.coverage_work.name == "sync-coverage", f"coverage built in {e.coverage_work}")
         check(out.get("changed") == "true" and out.get("zones") == "11N", f"one zone: {out}")
         check(all("zone=11N" in h for h in e.fetched) and len(e.fetched) == 3,
               f"one zone fetched {e.fetched}")
