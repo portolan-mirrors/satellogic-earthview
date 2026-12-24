@@ -38,3 +38,8 @@ __pycache__/
 .ruff_cache/
 # roborev snapshots
 /.roborev/
+
+# Catalog-grader working files; only the reports are kept.
+grades/*/*
+!grades/*/report.json
+!grades/*/report.md

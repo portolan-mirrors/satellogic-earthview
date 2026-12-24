@@ -682,8 +682,8 @@
       ],
       "title": "Imaged share of the area, and revisits",
       "description": "Below zoom 10, cells are coloured by `coverage_pct`, an estimate of the percentage of the cell's area that EarthView locations cover. From zoom 10, each 384 m location is coloured by how many times it was captured.",
-      "file:size": 1272,
-      "file:checksum": "122087c83ee6c8f3df13aab545c42072b47733997b8ab2704883cfe7f36e5eb2ef86"
+      "file:size": 1529,
+      "file:checksum": "1220f376159838a23a3682dc7cf2af56aacfbe1ec11dc32500d70774d7bdb3633608"
     },
     "style-acquisition-month": {
       "href": "./styles/acquisition-month.json",
@@ -693,8 +693,8 @@
       ],
       "title": "Month of acquisition",
       "description": "Cells show the month with the most tiles. Locations show the month of their first capture.",
-      "file:size": 1520,
-      "file:checksum": "1220e87ee15b7e04e2432942d5cf63b489c587d2130d29420467cc08e362e116eb98"
+      "file:size": 1653,
+      "file:checksum": "12203a5a4cc1843c4986abf4b023828ab0052d7958bb0cd0bf8a5acce1b78a017e29"
     },
     "style-off-nadir": {
       "href": "./styles/off-nadir.json",
@@ -704,8 +704,8 @@
       ],
       "title": "Off-nadir angle",
       "description": "Cells show the median off-nadir angle of their tiles, in degrees. Locations show the lowest off-nadir angle among their captures.",
-      "file:size": 1367,
-      "file:checksum": "1220b47bc915542bc091c70429215ac5fda33a9277d84096430e1e22acf1e44f3185"
+      "file:size": 1539,
+      "file:checksum": "122049447354e395024eb298625825b5a97f0b714eef01a27effb6c098c5f1a77abb"
     }
   },
   "links": [

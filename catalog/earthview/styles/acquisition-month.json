@@ -71,5 +71,8 @@
         "fill-outline-color": "rgba(0,0,0,0.3)"
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Cells show the month with the most tiles. Locations show the month of their first capture."
+  }
 }

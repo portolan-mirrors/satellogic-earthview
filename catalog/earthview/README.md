@@ -5,7 +5,7 @@
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the column quirks and
 > queries that were run against the published files.
 
-An index of the 7,095,985 image tiles in [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/), one row per tile, as a STAC-GeoParquet table. Each tile is a 384 by 384 m chip at 1 m resolution that Satellogic captured between 2022-07-01 and 2022-12-30, over 2,967,002 distinct locations in 69 UTM zones. Each row links the tile's two cloud-optimized GeoTIFFs where they sit in the publisher's AWS bucket: the 4-band top-of-atmosphere reflectance image and the 3-band visual image. The index is split into one Hive partition per UTM zone. Query all of it at `s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=*/items.parquet`. The coverage map shows where tiles exist. Read [AGENTS.md](AGENTS.md) for the column quirks and working queries.
+An index of the 7,095,985 image tiles in [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/), one row per tile, as a STAC-GeoParquet table. Each tile is a 384 by 384 m chip at 1 m resolution that Satellogic captured between 2022-07-01 and 2022-12-30, over 2,967,002 distinct locations in 69 UTM zones. Each row links the tile's two cloud-optimized GeoTIFFs where they sit in the publisher's AWS bucket: the 4-band top-of-atmosphere reflectance image and the 3-band visual image. The index is split into one Hive partition per UTM zone. Query all of it at `s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=*/items.parquet`. The coverage map shows where tiles exist.
 
 The images come from [Satellogic](https://www.satellogic.com). The company released them
 as part of [EarthView](https://arxiv.org/abs/2501.08111), a dataset its researchers built with ServiceNow, Mila
@@ -104,8 +104,10 @@ requests and cross-origin requests. [AGENTS.md](AGENTS.md) has more recipes.
   The paper gives 2,967,663 patches and 6,165,992 images. The publisher's STAC and bucket
   hold 7,095,985 tiles over 2,967,002 locations, and this index has all of them.
   The publisher does not explain the difference.
-- **The release post says "STAC tiles are 2 km by 2 km".** The tiles in the bucket are 384 by
-  384 pixels at 1 m, so 384 m across. This catalog states the size it measured.
+- **Two tile sizes in the release post.** It describes the dataset as "384 m by 384 m
+  Satellogic images", and a later sentence says "STAC tiles are 2 km by 2 km". Every item
+  in the publisher's STAC and bucket is 384 by 384 pixels at 1 m, so the 384 m figure is
+  the one that matches the data.
 - **`visual` declares four bands but has three.** The publisher's item JSON lists red, green,
   blue and NIR in `assets.visual.eo:bands`. The visual COGs checked hold three Byte bands.
 - **No reflectance scale factor.** The publisher's documents do not state how to convert the
@@ -122,31 +124,31 @@ publisher wrote them in its item JSON.
 
 | Column | Type | Description |
 |---|---|---|
-| `type` | string | STAC object type. `Feature` in every row. |
-| `stac_version` | string | STAC version the publisher wrote in the item JSON, `1.0.0`. |
-| `stac_extensions` | list<string> | Schema URLs of the STAC extensions the publisher declared: projection v1.1.0, eo v1.1.0, view v1.0.0 and grid v1.1.0. |
-| `id` | string | The publisher's item id, unique per row: `<YYYYMMDD>_<HHMMSS>_SN<n>_<zone>_<easting>_<northing>`. The date and time are the acquisition time in UTC, `SN<n>` names the satellite, and the rest repeats `grid:code`. |
-| `geometry` | geometry | Footprint of the 384 by 384 m tile as a polygon in OGC:CRS84 longitude and latitude. The publisher reprojected it from the tile's UTM grid, so the square is slightly rotated. |
-| `bbox` | struct<xmin, ymin, xmax, ymax> | Bounding box of `geometry`, in degrees. It is the GeoParquet covering column, so a filter on it skips row groups. |
-| `links` | list<struct<rel, type, href>> | The publisher's links for the item: `self` (its item JSON in the publisher's bucket), `parent` (the day catalog) and `root` (the publisher's STAC root). |
-| `assets` | struct | The four assets of the item, as the publisher wrote them. `analytic` is the top-of-atmosphere (TOA) reflectance COG, 4 bands (red, green, blue, near-infrared) of UInt16. `visual` is the visual COG, 3 bands (red, green, blue) of Byte. `preview` is a 128 px PNG and `thumbnail` a 32 px PNG. Each has `href`, `type` and `roles`. The two COGs also have `eo:bands`. Read the hrefs from `assets.analytic.href` and `assets.visual.href`. |
-| `gsd` | double | Ground sample distance in metres. `1.0` in every row. |
-| `proj:epsg` | string | EPSG code of the tile's UTM zone, the CRS of both COGs, for example `32611` for zone 11N. The publisher wrote it as a string, not an integer. |
-| `platform` | string | The Satellogic satellite that captured the tile, for example `newsat27`. |
-| `grid:code` | string | The location: `<zone>-<easting>_<northing>`, the UTM zone and the upper-left corner of the 384 m tile in metres. Every revisit of a location has the same value, so it is the key for counting locations and revisits. |
-| `satl:altitude` | double | Satellite altitude at capture, in the unit given by `satl:altitude_units`. |
-| `satl:altitude_units` | string | Unit of `satl:altitude`. `km` in every row. |
-| `satl:product_name` | string | Satellogic product name. `L1` in every row. The publisher's [dataset page](https://satellogic-earthview.s3.us-west-2.amazonaws.com/index.html) calls it "Product name (Satellogic product)" and defines it no further. |
-| `view:azimuth` | double | Viewing azimuth angle in degrees, as the STAC view extension defines it. |
-| `view:off_nadir` | double | Off-nadir angle in degrees: the angle between straight down and the satellite's line of sight. 0 is a vertical view. |
-| `view:sun_azimuth` | double | Sun azimuth angle in degrees, clockwise from north. |
-| `view:sun_elevation` | double | Sun elevation angle in degrees above the horizon. |
-| `license` | string | SPDX licence id the publisher wrote in each item. `CC-BY-4.0` in every row. |
-| `datetime` | timestamp with time zone | Acquisition time, UTC. |
-| `providers` | list<struct<name, roles, url, description>> | The publisher's provider list: Satellogic (processor, producer, licensor) and Amazon Web Services (host). |
-| `proj:shape` | list<int64> | Raster size in pixels, rows then columns. `[384, 384]` in every row. |
-| `proj:transform` | list<double> | Affine transform of the COGs in UTM metres, `[1, 0, easting, 0, -1, northing, 0, 0, 1]`. |
-| `zone` | string | Hive partition key, from the path. UTM zone, for example `11N`. DuckDB adds it with `hive_partitioning = true`. |
+| `type` | `string` | STAC object type. `Feature` in every row. |
+| `stac_version` | `string` | STAC version the publisher wrote in the item JSON, `1.0.0`. |
+| `stac_extensions` | `list<string>` | Schema URLs of the STAC extensions the publisher declared: projection v1.1.0, eo v1.1.0, view v1.0.0 and grid v1.1.0. |
+| `id` | `string` | The publisher's item id, unique per row: `<YYYYMMDD>_<HHMMSS>_SN<n>_<zone>_<easting>_<northing>`. The date and time are the acquisition time in UTC, `SN<n>` names the satellite, and the rest repeats `grid:code`. |
+| `geometry` | `geometry` | Footprint of the 384 by 384 m tile as a polygon in OGC:CRS84 longitude and latitude. The publisher reprojected it from the tile's UTM grid, so the square is slightly rotated. |
+| `bbox` | `struct<xmin, ymin, xmax, ymax>` | Bounding box of `geometry`, in degrees. It is the GeoParquet covering column, so a filter on it skips row groups. |
+| `links` | `list<struct<rel, type, href>>` | The publisher's links for the item: `self` (its item JSON in the publisher's bucket), `parent` (the day catalog) and `root` (the publisher's STAC root). |
+| `assets` | `struct` | The four assets of the item, as the publisher wrote them. `analytic` is the top-of-atmosphere (TOA) reflectance COG, 4 bands (red, green, blue, near-infrared) of UInt16. `visual` is the visual COG, 3 bands (red, green, blue) of Byte. `preview` is a 128 px PNG and `thumbnail` a 32 px PNG. Each has `href`, `type` and `roles`. The two COGs also have `eo:bands`. Read the hrefs from `assets.analytic.href` and `assets.visual.href`. |
+| `gsd` | `double` | Ground sample distance in metres. `1.0` in every row. |
+| `proj:epsg` | `string` | EPSG code of the tile's UTM zone, the CRS of both COGs, for example `32611` for zone 11N. The publisher wrote it as a string, not an integer. |
+| `platform` | `string` | The Satellogic satellite that captured the tile, for example `newsat27`. |
+| `grid:code` | `string` | The location: `<zone>-<easting>_<northing>`, the UTM zone and the upper-left corner of the 384 m tile in metres. Every revisit of a location has the same value, so it is the key for counting locations and revisits. |
+| `satl:altitude` | `double` | Satellite altitude at capture, in the unit given by `satl:altitude_units`. |
+| `satl:altitude_units` | `string` | Unit of `satl:altitude`. `km` in every row. |
+| `satl:product_name` | `string` | Satellogic product name. `L1` in every row. The publisher's [dataset page](https://satellogic-earthview.s3.us-west-2.amazonaws.com/index.html) calls it "Product name (Satellogic product)" and defines it no further. |
+| `view:azimuth` | `double` | Viewing azimuth angle in degrees, as the STAC view extension defines it. |
+| `view:off_nadir` | `double` | Off-nadir angle in degrees: the angle between straight down and the satellite's line of sight. 0 is a vertical view. |
+| `view:sun_azimuth` | `double` | Sun azimuth angle in degrees, clockwise from north. |
+| `view:sun_elevation` | `double` | Sun elevation angle in degrees above the horizon. |
+| `license` | `string` | SPDX licence id the publisher wrote in each item. `CC-BY-4.0` in every row. |
+| `datetime` | `timestamp with time zone` | Acquisition time, UTC. |
+| `providers` | `list<struct<name, roles, url, description>>` | The publisher's provider list: Satellogic (processor, producer, licensor) and Amazon Web Services (host). |
+| `proj:shape` | `list<int64>` | Raster size in pixels, rows then columns. `[384, 384]` in every row. |
+| `proj:transform` | `list<double>` | Affine transform of the COGs in UTM metres, `[1, 0, easting, 0, -1, northing, 0, 0, 1]`. |
+| `zone` | `string` | Hive partition key, from the path. UTM zone, for example `11N`. DuckDB adds it with `hive_partitioning = true`. |
 
 ## Partitions
 
@@ -247,7 +249,7 @@ The publisher's [static STAC catalog](https://satellogic-earthview.s3.us-west-2.
 catalog links its item JSON files. `tools/list_items.py` read all
 183 day catalogs, which link 7,095,985 items, and
 `tools/fetch_items.py` fetched every one of them. The STAC was last read on
-2026-12-24, the collection's `updated` time. `tools/build_index.py` converted them to STAC-GeoParquet with no change
+2026-12-24 for the build now published, the collection's `updated` time. `tools/build_index.py` converted them to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
 partitions do not add up to the item count. A listing of the publisher's bucket

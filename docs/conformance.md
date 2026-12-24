@@ -41,3 +41,11 @@ When you accept one, add a row and a section explaining it, like this:
 Then add the rule id to ACCEPTED in tests/test_conformance.py. Both, or
 neither.
 -->
+
+## Known warnings
+
+Warnings do not fail the gate, and none is in `ACCEPTED`. This one is expected:
+
+| Rule | Where | Why it stays |
+|---|---|---|
+| PTL-CAT-001 | `earthview/collection.json` | The collection has one item per UTM zone partition, 69 today. They are partitions of one table, not separate datasets, and STAC cannot group a collection's items into subcatalogs. `partition:glob` is the bulk path, and the browser lists the zones by name. |

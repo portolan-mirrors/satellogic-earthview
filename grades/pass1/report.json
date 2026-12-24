@@ -1,0 +1,62 @@
+{
+  "schema": "catalog-grader-report/1",
+  "catalog": "/home/ubuntu/satellogic-earthview/catalog",
+  "repo": "/home/ubuntu/satellogic-earthview",
+  "grade": "B",
+  "complete": true,
+  "incomplete_reasons": [],
+  "ceiling": {"grade": "none", "reason": "rashid 0.5.2 passed with 0 errors and 1 warning (PTL-CAT-001)."},
+  "invented_claims": 0,
+  "areas": {
+    "machine-contract": {"grade": "B", "summary": "rashid: 0 errors, 1 warning (PTL-CAT-001, 69 zone items in one collection). All 24 table:columns described; coded values (zone, grid:code, satl:product_name) explained."},
+    "honesty": {"grade": "B", "summary": "Counts are generated from stats.json and two claim checks hold. The release-post limitation quotes '2 km by 2 km' without the same post's '384 m by 384 m' dataset description, which misleads."},
+    "documentation": {"grade": "A", "summary": "Collection README has data, creator, count, vintage, schema, quickstart, uses, non-uses, limitations, provenance; AGENTS.md has join keys, CRS, quirks, recipes, related."},
+    "access": {"grade": "A", "summary": "8 of 8 code blocks ran against published URLs, including a partition glob over s3."},
+    "visuals": {"grade": "B", "summary": "Thumbnail passes the six visual checks; three data-driven styles with a default; match labels are real months. The style documents carry no description."},
+    "organization": {"grade": "A", "summary": "One collection for one dataset; zone partitions as items; short lowercase ids."},
+    "maintenance": {"grade": "B", "summary": "updated is the STAC read time, via/canonical name the upstream pages, contact email present, navigation links present. Three GitHub links 404 because the repository is not pushed yet."},
+    "concision": {"grade": "B", "summary": "Both READMEs point to AGENTS.md twice in their first lines (banner and description). Otherwise no filler."}
+  },
+  "a_requirements": {
+    "met": true,
+    "requirements": {
+      "git": {"met": true, "evidence": "facts.repo.vcs_link_matches_remote is true; tools/ builds catalog/."},
+      "ci": {"met": true, "evidence": "ci.yml runs tests/run_all.py (rashid) on pull_request; docs-check.yml runs test_queries.py against the bucket weekly."},
+      "logo": {"met": true, "evidence": "icon.png 64x64 PNG decodes; viewed, clear at small size."},
+      "registry": {"met": true, "evidence": "Submission review: waived."}
+    }
+  },
+  "a_plus": {
+    "awarded": false,
+    "requirements": {
+      "rashid-clean": {"met": false, "evidence": "1 warning, PTL-CAT-001."},
+      "candid": {"met": false, "evidence": "Uses, non-uses and biases are stated, but no quantified accuracy exists for this data."},
+      "narrative": {"met": true, "evidence": "README 'What the data shows' explains customer-driven coverage and revisits."},
+      "experience": {"met": true, "evidence": "Three styles show coverage, month and off-nadir; the s3 glob recipe runs."}
+    }
+  },
+  "computation": [
+    "Step 1: rashid 0 errors, ceiling none.",
+    "Step 2: machine-contract B, honesty B, documentation A, access A, visuals B, organization A, maintenance B, concision B.",
+    "Step 3: lowest area B; only 3 of the other 7 areas are A, so no raise: B.",
+    "Step 4: no invented claims: B.",
+    "Step 5: no ceiling: B.",
+    "Step 6: grade is not A: B.",
+    "Step 7: not A: B."
+  ],
+  "findings": [
+    {"id": "F1", "area": "maintenance", "severity": "minor", "kind": "broken", "where": {"node": "earthview", "file": "docs/earthview/README.md", "line": null}, "quote": "[`tools/build_coverage.py`](https://github.com/portolan-mirrors/satellogic-earthview/blob/main/tools/build_coverage.py)", "fact": "/links/broken", "evidence": "This link, sync.yml and docs/cogeo-validation.md return 404: main has not been pushed to GitHub yet.", "fix": "Push main before publishing."},
+    {"id": "F2", "area": "honesty", "severity": "minor", "kind": "weak", "where": {"node": "earthview", "file": "docs/earthview/README.md", "line": null}, "quote": "**The release post says \"STAC tiles are 2 km by 2 km\".** The tiles in the bucket are 384 by\n  384 pixels at 1 m, so 384 m across.", "fact": null, "evidence": "The release post also says 'around 3 million 384 m by 384 m Satellogic images'. Quoting only the 2 km sentence implies the post contradicts itself less than it does.", "fix": "Quote both sentences and say which matches the data."},
+    {"id": "F3", "area": "visuals", "severity": "minor", "kind": "missing", "where": {"node": "earthview", "file": "catalog/earthview/styles/coverage.json", "line": null}, "quote": null, "fact": "/nodes/1/styles", "evidence": "has_description is false for all three styles; the description is only on the collection asset.", "fix": "Write metadata.description into each style document."},
+    {"id": "F4", "area": "concision", "severity": "minor", "kind": "duplicated", "where": {"node": "earthview", "file": "docs/earthview/README.md", "line": null}, "quote": "Read [AGENTS.md](AGENTS.md) for the column quirks and working queries.", "fact": null, "evidence": "The banner two lines above already says to read AGENTS.md first; the root README repeats the same pattern.", "fix": "Drop the pointer from the README copy of the description."},
+    {"id": "F5", "area": "machine-contract", "severity": "minor", "kind": "other", "where": {"node": "earthview", "file": "catalog/earthview/collection.json", "line": null}, "quote": null, "fact": "/rashid/by_rule/0", "evidence": "PTL-CAT-001: 69 zone items with no subcatalog. The items are partitions of one table, and the glob is the bulk path.", "fix": "Accept: subcatalogs cannot group a collection's items; documented in docs/conformance.md."}
+  ],
+  "checked": {
+    "collections_read": [".", "earthview"],
+    "claims_checked": 18,
+    "unverified": [
+      {"quote": "coverage.pmtiles", "where": {"node": "earthview", "file": "catalog/earthview/collection.json", "line": null}, "reason": "Data are not in the local tree; checked separately: HTTP 200 with CORS at the published URL."},
+      {"quote": "top_month", "where": {"node": "earthview", "file": "catalog/earthview/styles/acquisition-month.json", "line": null}, "reason": "legend_checks reads the parquet, which lacks the PMTiles-only column; the months 2022-07 to 2022-12 all hold tiles per stats.json."}
+    ]
+  }
+}

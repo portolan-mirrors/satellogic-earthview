@@ -4,7 +4,7 @@
 
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first.
 
-A Portolan catalog of [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/): 7,095,985 high-resolution (1 m) multispectral satellite image tiles, captured from July to December 2022 and released by Satellogic under CC BY 4.0 for AI model training. The imagery stays in Satellogic's AWS bucket. This catalog adds a searchable tile index as GeoParquet and a coverage map. Read [AGENTS.md](AGENTS.md) before you query.
+A Portolan catalog of [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/): 7,095,985 high-resolution (1 m) multispectral satellite image tiles, captured from July to December 2022 and released by Satellogic under CC BY 4.0 for AI model training. The imagery stays in Satellogic's AWS bucket. This catalog adds a searchable tile index as GeoParquet and a coverage map.
 
 [Satellogic](https://www.satellogic.com) released these images for AI model training. Its
 [release announcement](https://satellogic.com/2024/05/01/satellogic-open-source-release-a-large-dataset-of-high-resolution-imagery-for-ai-model-training/) says: "Satellogic data is released under a Creative Commons CC-BY 4.0 license, allowing for commercial use of the data with attribution." The images stay in the
@@ -21,7 +21,8 @@ them in place and hosts only the index, the coverage map and the documentation.
 
 A weekly job checks the publisher's STAC for new or changed day catalogs and rebuilds only
 the UTM zones whose items changed. The [collection README](earthview/README.md#how-this-catalog-stays-current)
-describes it. Each collection's `updated` time is when the publisher's STAC was last read.
+describes it. Each collection's `updated` time is when the publisher's STAC was read for
+the build now published. A sync that finds no change in any zone leaves it as it was.
 
 ## Where the data comes from
 

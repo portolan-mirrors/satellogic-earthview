@@ -87,8 +87,9 @@ def build(tmp: Path, items: list[dict], hrefs: list[str] | None = None,
     shards = tmp / "shards"
     shutil.rmtree(shards, ignore_errors=True)
     shards.mkdir()
-    with gzip.open(shards / "shard-00000.ndjson.gz", "wt") as f:
-        for it in items:
+    # One item per shard, so every check must read past the first shard.
+    for i, it in enumerate(items):
+        with gzip.open(shards / f"shard-{i:05d}.ndjson.gz", "wt") as f:
             f.write(json.dumps(it) + "\n")
     listed = tmp / "hrefs.txt"
     if hrefs is None:
@@ -137,6 +138,11 @@ with tempfile.TemporaryDirectory() as t:
     nested = copy.deepcopy(GOOD)
     nested[1]["assets"]["visual"]["file:size"] = 1
     expect_failure("nested key", build(tmp, nested), "$.assets.visual.file:size")
+    # Only in the last of three shards, and named by its file.
+    last = copy.deepcopy(GOOD)
+    last[-1]["assets"]["analytic"]["file:size"] = 1
+    expect_failure("nested key in the last shard", build(tmp, last),
+                   f"shard-{len(GOOD) - 1:05d}.ndjson.gz: $.assets.analytic.file:size")
 
     deep = copy.deepcopy(GOOD)
     deep[2]["properties"]["providers"][0]["email"] = "x@example.invalid"

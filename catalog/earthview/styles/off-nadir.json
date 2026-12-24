@@ -67,5 +67,8 @@
         "fill-outline-color": "rgba(0,0,0,0.3)"
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Cells show the median off-nadir angle of their tiles, in degrees. Locations show the lowest off-nadir angle among their captures."
+  }
 }

@@ -61,5 +61,8 @@
         "fill-outline-color": "rgba(0,0,0,0.3)"
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Below zoom 10, cells are coloured by `coverage_pct`, an estimate of the percentage of the cell's area that EarthView locations cover. From zoom 10, each 384 m location is coloured by how many times it was captured."
+  }
 }

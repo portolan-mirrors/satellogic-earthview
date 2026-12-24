@@ -126,6 +126,8 @@ def main(shards: Path, work: Path, out: Path, hrefs: Path) -> None:
                           quote='', escape='', header=false)
         """).fetchone()[0]
         problems += [f"{shard.name}: {p}" for p in structure_problems(json.loads(seen), EXPECTED)]
+        if len(problems) >= 50:
+            break  # enough to report; the rest would only be discarded
     if problems:
         raise SystemExit("items outside the expected schema:\n" + "\n".join(problems[:50]))
 

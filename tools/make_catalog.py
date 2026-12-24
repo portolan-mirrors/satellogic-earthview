@@ -181,6 +181,11 @@ CELL_LAYER = {"id": "cells", "source": "data", "source-layer": "cells", "maxzoom
 LOC_LAYER = {"id": "locations", "source": "data", "source-layer": "locations", "minzoom": 10}
 
 
+def readme_text(desc: str) -> str:
+    """A STAC description in a README, without the pointer the README's banner already gives."""
+    return desc.split(" Read [AGENTS.md](AGENTS.md)")[0]
+
+
 def style(name: str, cell_color, loc_color) -> dict:
     return {
         "version": 8,
@@ -363,8 +368,9 @@ def make_items() -> list[dict]:
 
 def make_collection(item_links: list[dict]) -> dict:
     pm = S["pmtiles"]
-    for key, (_, body, _) in STYLES.items():
-        write_json(CATALOG / COLL / "styles" / f"{key}.json", body)
+    for key, (_, body, desc) in STYLES.items():
+        write_json(CATALOG / COLL / "styles" / f"{key}.json",
+                   {**body, "metadata": {"description": desc}})
     thumb = CATALOG / COLL / "thumbnail.png"
     assets = {}
     if "--without-thumbnail" not in sys.argv:
@@ -505,8 +511,8 @@ def zone_table() -> str:
 def schema_table() -> str:
     rows = ["| Column | Type | Description |", "|---|---|---|"]
     for c, t, d in COLUMNS:
-        rows.append(f"| `{c}` | {t} | {d} |")
-    rows.append("| `zone` | string | Hive partition key, from the path. UTM zone, for "
+        rows.append(f"| `{c}` | `{t}` | {d} |")
+    rows.append("| `zone` | `string` | Hive partition key, from the path. UTM zone, for "
                 "example `11N`. DuckDB adds it with `hive_partitioning = true`. |")
     return "\n".join(rows)
 
@@ -532,7 +538,7 @@ def coll_readme(coll: dict) -> str:
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first. It has the column quirks and
 > queries that were run against the published files.
 
-{coll['description']}
+{readme_text(coll['description'])}
 
 The images come from [Satellogic](https://www.satellogic.com). The company released them
 as part of [EarthView]({UP_PAPER}), a dataset its researchers built with ServiceNow, Mila
@@ -624,8 +630,10 @@ requests and cross-origin requests. [AGENTS.md](AGENTS.md) has more recipes.
   The paper gives 2,967,663 patches and 6,165,992 images. The publisher's STAC and bucket
   hold {n(N_ITEMS)} tiles over {n(N_REGIONS)} locations, and this index has all of them.
   The publisher does not explain the difference.
-- **The release post says "STAC tiles are 2 km by 2 km".** The tiles in the bucket are 384 by
-  384 pixels at 1 m, so 384 m across. This catalog states the size it measured.
+- **Two tile sizes in the release post.** It describes the dataset as "384 m by 384 m
+  Satellogic images", and a later sentence says "STAC tiles are 2 km by 2 km". Every item
+  in the publisher's STAC and bucket is 384 by 384 pixels at 1 m, so the 384 m figure is
+  the one that matches the data.
 - **`visual` declares four bands but has three.** The publisher's item JSON lists red, green,
   blue and NIR in `assets.visual.eo:bands`. The visual COGs checked hold three Byte bands.
 - **No reflectance scale factor.** The publisher's documents do not state how to convert the
@@ -671,7 +679,7 @@ The publisher's [static STAC catalog]({UP_STAC}) has one catalog per day, and ea
 catalog links its item JSON files. `tools/list_items.py` read all
 {S['day_catalogs']} day catalogs, which link {n(S['linked_items'])} items, and
 `tools/fetch_items.py` fetched every one of them. The STAC was last read on
-{SYNCED[:10]}, the collection's `updated` time. `tools/build_index.py` converted them to STAC-GeoParquet with no change
+{SYNCED[:10]} for the build now published, the collection's `updated` time. `tools/build_index.py` converted them to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
 partitions do not add up to the item count. A listing of the publisher's bucket
@@ -717,7 +725,7 @@ def root_readme() -> str:
 
 > Agents and scripts: read [AGENTS.md](AGENTS.md) first.
 
-{DESC_ROOT}
+{readme_text(DESC_ROOT)}
 
 [Satellogic](https://www.satellogic.com) released these images for AI model training. Its
 [release announcement]({UP_POST}) says: "{LICENSE_QUOTE}" The images stay in the
@@ -734,7 +742,8 @@ them in place and hosts only the index, the coverage map and the documentation.
 
 A weekly job checks the publisher's STAC for new or changed day catalogs and rebuilds only
 the UTM zones whose items changed. The [collection README]({COLL}/README.md#how-this-catalog-stays-current)
-describes it. Each collection's `updated` time is when the publisher's STAC was last read.
+describes it. Each collection's `updated` time is when the publisher's STAC was read for
+the build now published. A sync that finds no change in any zone leaves it as it was.
 
 ## Where the data comes from
 

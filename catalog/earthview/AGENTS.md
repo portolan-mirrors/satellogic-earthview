@@ -64,6 +64,7 @@ Locations with the most captures in one zone, for change studies:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
+SET TimeZone = 'UTC';
 SELECT "grid:code", count(*) AS captures,
        min(datetime)::DATE AS first, max(datetime)::DATE AS last
 FROM read_parquet('https://data.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=11N/items.parquet')
@@ -76,6 +77,7 @@ Near-vertical views in high sun, per month. These are often the cleanest tiles f
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
+SET TimeZone = 'UTC';
 SELECT strftime(datetime, '%Y-%m') AS month, count(*) AS tiles
 FROM read_parquet('https://data.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=40N/items.parquet')
 WHERE "view:off_nadir" < 10 AND "view:sun_elevation" > 45
@@ -96,14 +98,17 @@ href, epsg = con.execute("""
     LIMIT 1
 """).fetchone()
 with rasterio.open(href) as src:
-    print(src.count, src.dtypes[0], src.crs.to_epsg() == int(epsg), src.read(4).mean())
+    nir = src.read(4, masked=True)  # nodata 0 is masked out of the mean
+    print(src.count, src.dtypes[0], src.crs.to_epsg() == int(epsg), nir.mean())
 ```
 
-The `locations` layer of `coverage.pmtiles` is this aggregate of the index, per zone. Run it
-over the glob to rebuild the layer for every zone:
+The `locations` layer of `coverage.pmtiles` holds these attributes per location, built the
+same way in `tools/build_coverage.py` (which adds `first_month` and the footprint). This
+shows five locations of one zone:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
+SET TimeZone = 'UTC';
 SELECT "grid:code" AS grid_code, count(*) AS captures,
        strftime(min(datetime), '%Y-%m-%d') AS first_date,
        strftime(max(datetime), '%Y-%m-%d') AS last_date,
@@ -142,12 +147,14 @@ LIMIT 5;
 
 <!-- Claim: gsd is 1 m, the shape is 384 x 384, and the licence is CC-BY-4.0 in every row. Rows disprove it.
 SELECT id FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=*/items.parquet')
-WHERE gsd != 1.0 OR "proj:shape"::VARCHAR != '[384, 384]' OR license != 'CC-BY-4.0' LIMIT 5
+WHERE gsd IS DISTINCT FROM 1.0 OR "proj:shape"::VARCHAR IS DISTINCT FROM '[384, 384]'
+   OR license IS DISTINCT FROM 'CC-BY-4.0' LIMIT 5
 -->
 <!-- Claim: proj:epsg matches the zone in grid:code. Rows disprove it.
 SELECT id FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=*/items.parquet')
-WHERE "proj:epsg" != (CASE WHEN split_part("grid:code", '-', 1) LIKE '%N' THEN '326' ELSE '327' END)
-                     || left(split_part("grid:code", '-', 1), 2) LIMIT 5
+WHERE "grid:code" IS NULL OR "proj:epsg" IS NULL
+   OR "proj:epsg" IS DISTINCT FROM (CASE WHEN split_part("grid:code", '-', 1) LIKE '%N' THEN '326' ELSE '327' END)
+                                   || left(split_part("grid:code", '-', 1), 2) LIMIT 5
 -->
 
 ## Join keys
