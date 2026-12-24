@@ -288,7 +288,8 @@ def make_items() -> list[dict]:
     for f in sorted((CATALOG / COLL).glob("zone-*/zone-*.json")):
         if f.parent.name in keep or f.stem != f.parent.name:
             continue
-        if not re.fullmatch(r"zone-\d\d[ns]", f.stem):
+        m = re.fullmatch(r"zone-(0[1-9]|[1-5][0-9]|60)([ns])", f.stem, re.ASCII)
+        if not m:
             continue
         try:
             doc = json.loads(f.read_text())
@@ -296,8 +297,9 @@ def make_items() -> list[dict]:
             continue
         data_href = doc.get("assets", {}).get("data", {}).get("href", "")
         zone = f.stem[5:].upper()
-        if (doc.get("id") == f.stem and doc.get("collection") == COLL
-                and data_href.endswith(f"/index/zone={zone}/items.parquet")):
+        if (doc.get("type") == "Feature" and doc.get("id") == f.stem
+                and doc.get("collection") == COLL
+                and data_href == f"../index/zone={zone}/items.parquet"):
             f.unlink()
             print(f"removed {f.relative_to(CATALOG)}: its zone is no longer in the index")
             if not any(f.parent.iterdir()):
