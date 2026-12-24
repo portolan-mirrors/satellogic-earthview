@@ -1,0 +1,1224 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/incubating/partition/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "earthview",
+  "title": "Satellogic EarthView 1 m tile index, July to December 2022",
+  "description": "An index of the 7,095,985 image tiles in [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/), one row per tile, as a STAC-GeoParquet table. Each tile is a 384 by 384 m chip at 1 m resolution that Satellogic captured between 2022-07-01 and 2022-12-30, over 2,967,002 distinct locations in 69 UTM zones. Each row links the tile's two cloud-optimized GeoTIFFs where they sit in the publisher's AWS bucket: the 4-band top-of-atmosphere reflectance image and the 3-band visual image. The index is split into one Hive partition per UTM zone. Query all of it at `s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=*/items.parquet`. The coverage map shows where tiles exist. Read [AGENTS.md](AGENTS.md) for the column quirks and working queries.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "satellite imagery",
+    "earth observation",
+    "high resolution",
+    "multispectral",
+    "top-of-atmosphere reflectance",
+    "machine learning",
+    "self-supervised learning",
+    "Satellogic",
+    "EarthView",
+    "COG",
+    "STAC",
+    "GeoParquet"
+  ],
+  "providers": [
+    {
+      "name": "Satellogic",
+      "roles": [
+        "producer",
+        "processor",
+        "licensor"
+      ],
+      "url": "https://www.satellogic.com",
+      "description": "Captured the imagery with its satellites and published the COGs, the item JSON and the static STAC catalog."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/satellogic-earthview",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this catalog: the tile index, the coverage tiles, the STAC metadata and the documentation. It hosts no imagery."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/satellogic-earthview",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "attribution": "Satellogic EarthView, © Satellogic, CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -158.00360706174618,
+          -55.119705889351295,
+          176.43539073636506,
+          69.51524962896879
+        ],
+        [
+          -158.00360706174618,
+          21.204600435036557,
+          -157.8978975062216,
+          21.50637691793463
+        ],
+        [
+          -133.72167977246963,
+          68.1366816734352,
+          -133.27475079547762,
+          68.45544313951864
+        ],
+        [
+          -129.91446727588757,
+          57.62892977753142,
+          -129.32368239092386,
+          57.86247457230626
+        ],
+        [
+          -125.95683856696223,
+          35.532458522125644,
+          -120.67607785249301,
+          50.59495398483863
+        ],
+        [
+          -119.58380302129027,
+          31.651191424904535,
+          -114.12876819781846,
+          52.50985460167896
+        ],
+        [
+          -113.62874398467127,
+          22.722683252726522,
+          -109.81359366763289,
+          56.15225307950566
+        ],
+        [
+          -106.5248812771513,
+          18.910674697028153,
+          -102.2977926031091,
+          46.42700575663701
+        ],
+        [
+          -100.9414601176932,
+          18.90404035406544,
+          -96.14823216178068,
+          50.15688671150989
+        ],
+        [
+          -95.94444582736469,
+          14.411896512109081,
+          -89.89968409873754,
+          45.247910233139685
+        ],
+        [
+          -90.08589208704689,
+          9.746777704845233,
+          -83.95615012579994,
+          43.38772315049026
+        ],
+        [
+          -83.14321555613967,
+          8.809989520203752,
+          -78.49062158557966,
+          40.23729410878079
+        ],
+        [
+          -81.18077909693014,
+          -5.230672161048039,
+          -78.4069118646243,
+          0.018013296532650932
+        ],
+        [
+          -77.50922508203415,
+          10.190383818719521,
+          -72.87955233246493,
+          45.6832898358878
+        ],
+        [
+          -77.13156085093016,
+          -42.6502305305523,
+          -72.14088437844454,
+          -11.701269590325788
+        ],
+        [
+          -71.81538074171674,
+          11.529844131847373,
+          -66.13176426256027,
+          63.913048039412416
+        ],
+        [
+          -71.94276493998063,
+          -55.119705889351295,
+          -67.48874407741644,
+          -16.248810668299893
+        ],
+        [
+          -65.86826394751832,
+          10.442048556854276,
+          -60.31437357183745,
+          53.47869069402371
+        ],
+        [
+          -66.02213164785915,
+          -39.078485000578645,
+          -60.592767143321566,
+          -16.740645473804996
+        ],
+        [
+          -59.6851904086362,
+          12.946458748693706,
+          -54.47451247238087,
+          49.13383840876263
+        ],
+        [
+          -59.50306606496296,
+          -38.256540872181155,
+          -54.059893557423095,
+          -18.82169526557694
+        ],
+        [
+          -51.737381783353065,
+          -30.745896422852045,
+          -48.91124118835523,
+          -5.778372778295862
+        ],
+        [
+          -48.10344373550254,
+          -24.11701139014839,
+          -42.535825766975194,
+          -6.473864729291826
+        ],
+        [
+          -41.76064599612611,
+          -14.324273501474654,
+          -41.63970235614774,
+          -13.994833188481836
+        ],
+        [
+          -35.27270134719949,
+          -5.929374978290613,
+          -35.160558966520284,
+          -5.5927364288203485
+        ],
+        [
+          -22.406733135146236,
+          63.76810953261287,
+          -21.691212005007305,
+          64.27647669631772
+        ],
+        [
+          -17.51327001070592,
+          11.64718117982153,
+          -13.128227598020235,
+          28.359337265606424
+        ],
+        [
+          -9.304360156675168,
+          12.376442569549011,
+          -5.9425098474795,
+          41.37167602151698
+        ],
+        [
+          -6.074146495641079,
+          4.650348274999841,
+          -0.27285076005641284,
+          44.81684877158207
+        ],
+        [
+          0.0433795713254401,
+          6.310059199883472,
+          5.9634887118943585,
+          52.09067334736536
+        ],
+        [
+          5.9401133361429865,
+          6.203458609747266,
+          11.20167600984876,
+          53.319881918346226
+        ],
+        [
+          11.648209880897385,
+          -18.029305864672878,
+          11.875681493088443,
+          -17.065931551526027
+        ],
+        [
+          12.236420081180935,
+          11.89839875212049,
+          17.6122201908435,
+          55.776477606865846
+        ],
+        [
+          12.511901243330186,
+          -28.705624005832153,
+          17.52635802398591,
+          -4.141576203320704
+        ],
+        [
+          18.073735564636724,
+          3.9024506648100825,
+          24.151648024920494,
+          54.972154458105834
+        ],
+        [
+          18.075468080857,
+          -34.37272123986213,
+          23.454182785806715,
+          -19.425887765561892
+        ],
+        [
+          23.93758457869783,
+          31.03122025779587,
+          30.20224170460164,
+          60.90863490366465
+        ],
+        [
+          25.31545722766517,
+          -29.9267593585513,
+          28.587739708709876,
+          -7.201048243774722
+        ],
+        [
+          29.877401991798525,
+          3.539465248317954,
+          35.99168093557149,
+          69.51524962896879
+        ],
+        [
+          30.351692100148206,
+          -27.46490077354702,
+          33.24620917812394,
+          -2.3464127760431532
+        ],
+        [
+          35.87900881099005,
+          15.124935107938317,
+          41.75448057257049,
+          50.51713058417468
+        ],
+        [
+          35.98458966669909,
+          -2.498212436211009,
+          36.092153671862036,
+          -2.1790460260181783
+        ],
+        [
+          42.533794661662974,
+          9.368096066035134,
+          48.022765027773836,
+          56.54693211799292
+        ],
+        [
+          48.02801016738955,
+          5.128744284189839,
+          55.01485105912376,
+          53.678292070416
+        ],
+        [
+          53.696808415048956,
+          19.60219748583257,
+          59.69107648937782,
+          58.19724510600509
+        ],
+        [
+          60.42594417275572,
+          24.88303040099475,
+          65.42032965971822,
+          45.77991256886483
+        ],
+        [
+          65.96634127842232,
+          20.762591183929214,
+          71.97675507753783,
+          51.053217323923754
+        ],
+        [
+          72.73679808204426,
+          28.441594639570305,
+          77.17299663454043,
+          47.08752321054267
+        ],
+        [
+          73.1249745540441,
+          -0.9122072629002979,
+          73.22511707163314,
+          -0.6552495421065534
+        ],
+        [
+          78.39711361781548,
+          9.646103452162013,
+          83.3332274671532,
+          36.20323624247463
+        ],
+        [
+          87.30791508834747,
+          22.357102068001073,
+          89.65443500204726,
+          42.0287322922984
+        ],
+        [
+          91.70955452982955,
+          22.002698441439087,
+          95.88488643350621,
+          56.46187541513
+        ],
+        [
+          96.05485077849055,
+          2.709598557283622,
+          101.51588310592246,
+          40.63516488214588
+        ],
+        [
+          102.49789524892131,
+          30.382852653023985,
+          106.94036711658536,
+          53.102013093510145
+        ],
+        [
+          109.78146907100087,
+          22.222762327449946,
+          114.81885021437769,
+          51.59066155153221
+        ],
+        [
+          114.10500922440751,
+          5.100943293921583,
+          119.97302270493566,
+          51.21150071952068
+        ],
+        [
+          114.02410740685916,
+          -33.89892180372641,
+          119.11471908010517,
+          -20.17482612769348
+        ],
+        [
+          119.93838997584594,
+          6.9555484066073445,
+          125.97293858776179,
+          42.09670458702751
+        ],
+        [
+          121.45612750880896,
+          -34.29343802926992,
+          123.2733832290101,
+          -30.508213151556223
+        ],
+        [
+          126.34554124005646,
+          34.93743463380446,
+          131.98189520328242,
+          51.39087825298187
+        ],
+        [
+          127.64154495826115,
+          -26.26070171042853,
+          130.91528966484003,
+          -12.317848462625209
+        ],
+        [
+          132.2408100134972,
+          34.097760384805504,
+          137.19291040072156,
+          50.80588474183574
+        ],
+        [
+          132.70621636411403,
+          -35.17301115113596,
+          137.64175423493893,
+          -5.38670988561163
+        ],
+        [
+          138.07409700103284,
+          35.10865768869033,
+          142.8611843934132,
+          51.11750304653441
+        ],
+        [
+          138.44056389292248,
+          -35.47353718737526,
+          143.62744049047626,
+          -12.20311242697007
+        ],
+        [
+          144.60072485179023,
+          13.242030323250555,
+          145.692620258503,
+          43.614303742717055
+        ],
+        [
+          144.99615791073512,
+          -38.028979859940954,
+          149.79280353656085,
+          -9.200075437329083
+        ],
+        [
+          150.0790330822959,
+          -34.43750897710281,
+          152.76684708706276,
+          -27.19065195315612
+        ],
+        [
+          158.29886107321866,
+          52.69712205511049,
+          158.7893553218293,
+          53.26968302462554
+        ],
+        [
+          174.70405041129035,
+          -41.36181566749773,
+          176.43539073636506,
+          -36.582927374910525
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-07-01T08:57:11.523296Z",
+          "2022-12-30T21:40:08.937786Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T19:24:33Z",
+  "partition:scheme": "hive",
+  "partition:strategy": "attribute",
+  "partition:keys": [
+    {
+      "name": "zone",
+      "type": "string",
+      "description": "UTM zone of the tile, for example `11N`. The value is in the path only, not in the files."
+    }
+  ],
+  "partition:file_count": 69,
+  "partition:glob": "s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview/earthview/index/zone=*/items.parquet",
+  "table:row_count": 7095985,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "string",
+      "description": "STAC object type. `Feature` in every row."
+    },
+    {
+      "name": "stac_version",
+      "type": "string",
+      "description": "STAC version the publisher wrote in the item JSON, `1.0.0`."
+    },
+    {
+      "name": "stac_extensions",
+      "type": "list<string>",
+      "description": "Schema URLs of the STAC extensions the publisher declared: projection v1.1.0, eo v1.1.0, view v1.0.0 and grid v1.1.0."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "description": "The publisher's item id, unique per row: `<YYYYMMDD>_<HHMMSS>_SN<n>_<zone>_<easting>_<northing>`. The date and time are the acquisition time in UTC, `SN<n>` names the satellite, and the rest repeats `grid:code`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Footprint of the 384 by 384 m tile as a polygon in OGC:CRS84 longitude and latitude. The publisher reprojected it from the tile's UTM grid, so the square is slightly rotated."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin, ymin, xmax, ymax>",
+      "description": "Bounding box of `geometry`, in degrees. It is the GeoParquet covering column, so a filter on it skips row groups."
+    },
+    {
+      "name": "links",
+      "type": "list<struct<rel, type, href>>",
+      "description": "The publisher's links for the item: `self` (its item JSON in the publisher's bucket), `parent` (the day catalog) and `root` (the publisher's STAC root)."
+    },
+    {
+      "name": "assets",
+      "type": "struct",
+      "description": "The four assets of the item, as the publisher wrote them. `analytic` is the top-of-atmosphere (TOA) reflectance COG, 4 bands (red, green, blue, near-infrared) of UInt16. `visual` is the visual COG, 3 bands (red, green, blue) of Byte. `preview` is a 128 px PNG and `thumbnail` a 32 px PNG. Each has `href`, `type` and `roles`. The two COGs also have `eo:bands`. Read the hrefs from `assets.analytic.href` and `assets.visual.href`."
+    },
+    {
+      "name": "gsd",
+      "type": "double",
+      "description": "Ground sample distance in metres. `1.0` in every row."
+    },
+    {
+      "name": "proj:epsg",
+      "type": "string",
+      "description": "EPSG code of the tile's UTM zone, the CRS of both COGs, for example `32611` for zone 11N. The publisher wrote it as a string, not an integer."
+    },
+    {
+      "name": "platform",
+      "type": "string",
+      "description": "The Satellogic satellite that captured the tile, for example `newsat27`."
+    },
+    {
+      "name": "grid:code",
+      "type": "string",
+      "description": "The location: `<zone>-<easting>_<northing>`, the UTM zone and the upper-left corner of the 384 m tile in metres. Every revisit of a location has the same value, so it is the key for counting locations and revisits."
+    },
+    {
+      "name": "satl:altitude",
+      "type": "double",
+      "description": "Satellite altitude at capture, in the unit given by `satl:altitude_units`."
+    },
+    {
+      "name": "satl:altitude_units",
+      "type": "string",
+      "description": "Unit of `satl:altitude`. `km` in every row."
+    },
+    {
+      "name": "satl:product_name",
+      "type": "string",
+      "description": "Satellogic product name. `L1` in every row. The publisher's [dataset page](https://satellogic-earthview.s3.us-west-2.amazonaws.com/index.html) calls it \"Product name (Satellogic product)\" and defines it no further."
+    },
+    {
+      "name": "view:azimuth",
+      "type": "double",
+      "description": "Viewing azimuth angle in degrees, as the STAC view extension defines it."
+    },
+    {
+      "name": "view:off_nadir",
+      "type": "double",
+      "description": "Off-nadir angle in degrees: the angle between straight down and the satellite's line of sight. 0 is a vertical view."
+    },
+    {
+      "name": "view:sun_azimuth",
+      "type": "double",
+      "description": "Sun azimuth angle in degrees, clockwise from north."
+    },
+    {
+      "name": "view:sun_elevation",
+      "type": "double",
+      "description": "Sun elevation angle in degrees above the horizon."
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "description": "SPDX licence id the publisher wrote in each item. `CC-BY-4.0` in every row."
+    },
+    {
+      "name": "datetime",
+      "type": "timestamp with time zone",
+      "description": "Acquisition time, UTC."
+    },
+    {
+      "name": "providers",
+      "type": "list<struct<name, roles, url, description>>",
+      "description": "The publisher's provider list: Satellogic (processor, producer, licensor) and Amazon Web Services (host)."
+    },
+    {
+      "name": "proj:shape",
+      "type": "list<int64>",
+      "description": "Raster size in pixels, rows then columns. `[384, 384]` in every row."
+    },
+    {
+      "name": "proj:transform",
+      "type": "list<double>",
+      "description": "Affine transform of the COGs in UTM metres, `[1, 0, easting, 0, -1, northing, 0, 0, 1]`."
+    }
+  ],
+  "item_assets": {
+    "data": {
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Tile index partition (STAC-GeoParquet)"
+    }
+  },
+  "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Where EarthView tiles exist",
+      "description": "The default style, the estimated imaged share of each cell, over a basemap at the full extent of the collection.",
+      "file:size": 305555,
+      "file:checksum": "12209e2702961591fc22fdde7f1e26405b84649b9cd4f531f6a22a393b4eb686504c"
+    },
+    "coverage": {
+      "href": "./coverage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Coverage tiles (PMTiles, built from the index)",
+      "description": "Vector tiles with two layers: `cells`, an aggregate grid for zooms 0 to 9, and `locations`, one polygon per 384 m location for zooms 10 to 13.",
+      "file:size": 211502818,
+      "file:checksum": "1220189e99d40af26b00d0c83b9b4df746f4cd1e16a5296fad0be78c192e36fcf4dd"
+    },
+    "style-coverage": {
+      "href": "./styles/coverage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Imaged share of the area, and revisits",
+      "description": "Below zoom 10, cells are coloured by `coverage_pct`, an estimate of the percentage of the cell's area that EarthView locations cover. From zoom 10, each 384 m location is coloured by how many times it was captured.",
+      "file:size": 1272,
+      "file:checksum": "122087c83ee6c8f3df13aab545c42072b47733997b8ab2704883cfe7f36e5eb2ef86"
+    },
+    "style-acquisition-month": {
+      "href": "./styles/acquisition-month.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Month of acquisition",
+      "description": "Cells show the month with the most tiles. Locations show the month of their first capture.",
+      "file:size": 1520,
+      "file:checksum": "1220e87ee15b7e04e2432942d5cf63b489c587d2130d29420467cc08e362e116eb98"
+    },
+    "style-off-nadir": {
+      "href": "./styles/off-nadir.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Off-nadir angle",
+      "description": "Cells show the median off-nadir angle of their tiles, in degrees. Locations show the lowest off-nadir angle among their captures.",
+      "file:size": 1367,
+      "file:checksum": "1220b47bc915542bc091c70429215ac5fda33a9277d84096430e1e22acf1e44f3185"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/satellogic-earthview/earthview/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/satellogic-earthview/",
+      "type": "text/html",
+      "title": "Satellogic EarthView on the Registry of Open Data on AWS"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/catalog.json",
+      "type": "application/json",
+      "title": "The publisher's static STAC catalog, organized by date"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://arxiv.org/abs/2501.08111",
+      "type": "text/html",
+      "title": "EarthView: A Large Scale Remote Sensing Dataset for Self-Supervision"
+    },
+    {
+      "rel": "related",
+      "href": "https://satellogic-earthview.s3.us-west-2.amazonaws.com/index.html",
+      "type": "text/html",
+      "title": "The publisher's EarthView dataset page"
+    },
+    {
+      "rel": "related",
+      "href": "https://satellogic.com/2024/05/01/satellogic-open-source-release-a-large-dataset-of-high-resolution-imagery-for-ai-model-training/",
+      "type": "text/html",
+      "title": "Satellogic's release announcement, with the licence statement"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./coverage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coverage tiles",
+      "pmtiles:layers": [
+        "cells",
+        "locations"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/satellogic-earthview/earthview/collection.json",
+      "type": "text/html",
+      "title": "EarthView tile index in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/satellogic-earthview",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/satellogic-earthview/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/satellogic-earthview",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-04n/zone-04n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 4N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-08n/zone-08n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 8N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-09n/zone-09n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 9N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-10n/zone-10n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 10N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-11n/zone-11n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 11N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-12n/zone-12n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 12N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-13n/zone-13n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 13N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-14n/zone-14n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 14N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-15n/zone-15n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 15N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-16n/zone-16n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 16N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-17n/zone-17n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 17N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-17s/zone-17s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 17S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-18n/zone-18n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 18N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-18s/zone-18s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 18S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-19n/zone-19n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 19N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-19s/zone-19s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 19S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-20n/zone-20n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 20N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-20s/zone-20s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 20S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-21n/zone-21n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 21N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-21s/zone-21s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 21S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-22s/zone-22s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 22S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-23s/zone-23s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 23S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-24s/zone-24s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 24S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-25s/zone-25s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 25S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-27n/zone-27n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 27N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-28n/zone-28n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 28N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-29n/zone-29n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 29N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-30n/zone-30n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 30N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-31n/zone-31n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 31N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-32n/zone-32n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 32N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-32s/zone-32s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 32S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-33n/zone-33n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 33N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-33s/zone-33s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 33S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-34n/zone-34n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 34N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-34s/zone-34s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 34S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-35n/zone-35n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 35N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-35s/zone-35s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 35S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-36n/zone-36n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 36N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-36s/zone-36s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 36S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-37n/zone-37n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 37N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-37s/zone-37s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 37S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-38n/zone-38n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 38N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-39n/zone-39n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 39N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-40n/zone-40n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 40N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-41n/zone-41n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 41N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-42n/zone-42n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 42N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-43n/zone-43n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 43N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-43s/zone-43s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 43S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-44n/zone-44n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 44N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-45n/zone-45n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 45N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-46n/zone-46n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 46N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-47n/zone-47n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 47N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-48n/zone-48n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 48N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-49n/zone-49n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 49N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-50n/zone-50n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 50N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-50s/zone-50s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 50S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-51n/zone-51n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 51N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-51s/zone-51s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 51S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-52n/zone-52n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 52N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-52s/zone-52s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 52S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-53n/zone-53n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 53N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-53s/zone-53s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 53S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-54n/zone-54n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 54N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-54s/zone-54s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 54S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-55n/zone-55n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 55N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-55s/zone-55s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 55S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-56s/zone-56s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 56S"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-57n/zone-57n.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 57N"
+    },
+    {
+      "rel": "item",
+      "href": "./zone-60s/zone-60s.json",
+      "type": "application/geo+json",
+      "title": "UTM zone 60S"
+    }
+  ]
+}

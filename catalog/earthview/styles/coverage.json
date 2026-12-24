@@ -1,0 +1,65 @@
+{
+  "version": 8,
+  "name": "Imaged share of the area, and revisits",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../coverage.pmtiles",
+      "attribution": "Satellogic EarthView, © Satellogic, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "source": "data",
+      "source-layer": "cells",
+      "maxzoom": 10,
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "coverage_pct"
+          ],
+          "#c6dbef",
+          1,
+          "#6baed6",
+          5,
+          "#2171b5",
+          20,
+          "#08519c",
+          50,
+          "#08306b"
+        ],
+        "fill-opacity": 0.85,
+        "fill-outline-color": "rgba(0,0,0,0.15)"
+      }
+    },
+    {
+      "id": "locations",
+      "source": "data",
+      "source-layer": "locations",
+      "minzoom": 10,
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "captures"
+          ],
+          "#fdd49e",
+          2,
+          "#fc8d59",
+          3,
+          "#d7301f",
+          5,
+          "#7f0000"
+        ],
+        "fill-opacity": 0.85,
+        "fill-outline-color": "rgba(0,0,0,0.3)"
+      }
+    }
+  ]
+}

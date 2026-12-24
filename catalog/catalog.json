@@ -2,16 +2,57 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "satellogic-earthview",
+  "title": "Satellogic EarthView",
+  "description": "A Portolan catalog of [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/): 7,095,985 high-resolution (1 m) multispectral satellite image tiles, captured from July to December 2022 and released by Satellogic under CC BY 4.0 for AI model training. The imagery stays in Satellogic's AWS bucket. This catalog adds a searchable tile index as GeoParquet and a coverage map. Read [AGENTS.md](AGENTS.md) before you query.",
+  "keywords": [
+    "satellite imagery",
+    "earth observation",
+    "high resolution",
+    "multispectral",
+    "top-of-atmosphere reflectance",
+    "machine learning",
+    "self-supervised learning",
+    "Satellogic"
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/satellogic-earthview",
+          "type": "text/html"
+        }
+      ],
+      "roles": [
+        "host",
+        "maintainer"
+      ]
+    }
+  ],
+  "updated": "2026-12-24T19:24:33Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "Satellogic EarthView"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/satellogic-earthview/catalog.json",
+      "type": "application/json",
+      "title": "Satellogic EarthView"
     },
     {
       "rel": "describedby",
@@ -26,14 +67,58 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Satellogic EarthView catalog icon"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/satellogic-earthview/",
+      "type": "text/html",
+      "title": "Satellogic EarthView on the Registry of Open Data on AWS"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/catalog.json",
+      "type": "application/json",
+      "title": "The publisher's static STAC catalog"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/satellogic-earthview/catalog.json",
+      "type": "text/html",
+      "title": "Satellogic EarthView in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/satellogic-earthview",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
+      "href": "https://github.com/portolan-mirrors/satellogic-earthview/issues",
+      "type": "text/html",
       "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/satellogic-earthview",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./earthview/collection.json",
+      "type": "application/json",
+      "title": "Satellogic EarthView 1 m tile index, July to December 2022"
     }
   ]
 }

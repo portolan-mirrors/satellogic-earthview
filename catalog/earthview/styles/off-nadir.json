@@ -1,0 +1,71 @@
+{
+  "version": 8,
+  "name": "Off-nadir angle",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../coverage.pmtiles",
+      "attribution": "Satellogic EarthView, © Satellogic, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "source": "data",
+      "source-layer": "cells",
+      "maxzoom": 10,
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "median_off_nadir"
+          ],
+          "#1a9850",
+          5,
+          "#91cf60",
+          10,
+          "#d9ef8b",
+          15,
+          "#fee08b",
+          20,
+          "#fc8d59",
+          25,
+          "#d73027"
+        ],
+        "fill-opacity": 0.85,
+        "fill-outline-color": "rgba(0,0,0,0.15)"
+      }
+    },
+    {
+      "id": "locations",
+      "source": "data",
+      "source-layer": "locations",
+      "minzoom": 10,
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "best_off_nadir"
+          ],
+          "#1a9850",
+          5,
+          "#91cf60",
+          10,
+          "#d9ef8b",
+          15,
+          "#fee08b",
+          20,
+          "#fc8d59",
+          25,
+          "#d73027"
+        ],
+        "fill-opacity": 0.85,
+        "fill-outline-color": "rgba(0,0,0,0.3)"
+      }
+    }
+  ]
+}

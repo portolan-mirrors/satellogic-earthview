@@ -1,32 +1,40 @@
-# Example Catalog
+# Satellogic EarthView
 
-TODO(setup): replace this file. It is the front door to the published catalog,
-the page people land on at the public base URL. It is not the same document as
-the README in the repository root, which is never published.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/satellogic-earthview/catalog.json) · [Source repository](https://github.com/portolan-mirrors/satellogic-earthview) · [Report a problem](https://github.com/portolan-mirrors/satellogic-earthview/issues) · [Hosting repository](https://source.coop/portolan-mirrors/satellogic-earthview)
 
-## What is here
+> Agents and scripts: read [AGENTS.md](AGENTS.md) first.
 
-TODO(setup): the datasets, in one paragraph. Say what each collection covers,
-the area and the time range, and what a reader can do with it.
+A Portolan catalog of [Satellogic EarthView](https://registry.opendata.aws/satellogic-earthview/): 7,095,985 high-resolution (1 m) multispectral satellite image tiles, captured from July to December 2022 and released by Satellogic under CC BY 4.0 for AI model training. The imagery stays in Satellogic's AWS bucket. This catalog adds a searchable tile index as GeoParquet and a coverage map. Read [AGENTS.md](AGENTS.md) before you query.
+
+[Satellogic](https://www.satellogic.com) released these images for AI model training. Its
+[release announcement](https://satellogic.com/2024/05/01/satellogic-open-source-release-a-large-dataset-of-high-resolution-imagery-for-ai-model-training/) says: "Satellogic data is released under a Creative Commons CC-BY 4.0 license, allowing for commercial use of the data with attribution." The images stay in the
+publisher's bucket on the [Registry of Open Data on AWS](https://registry.opendata.aws/satellogic-earthview/). This catalog links
+them in place and hosts only the index, the coverage map and the documentation.
+
+## Collections
+
+| Collection | Holds | Docs |
+|---|---|---|
+| [Satellogic EarthView 1 m tile index, July to December 2022](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/satellogic-earthview/earthview/collection.json) | 7,095,985 tiles over 2,967,002 locations in 69 UTM zones, 2022-07-01 to 2022-12-30. A STAC-GeoParquet index partitioned by zone, and a coverage map. | [README](earthview/README.md) · [agent guide](earthview/AGENTS.md) |
+
+## How this catalog stays current
+
+A weekly job checks the publisher's STAC for new or changed day catalogs and rebuilds only
+the UTM zones whose items changed. The [collection README](earthview/README.md#how-this-catalog-stays-current)
+describes it. Each collection's `updated` time is when the publisher's STAC was last read.
+
+## Where the data comes from
+
+- Producer and licensor: [Satellogic](https://www.satellogic.com).
+- The publisher's [dataset page](https://satellogic-earthview.s3.us-west-2.amazonaws.com/index.html), [static STAC catalog](https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/catalog.json) and
+  [notebook repository](https://github.com/satellogic/satellogic-earthview).
+- The paper: [EarthView: A Large Scale Remote Sensing Dataset for Self-Supervision](https://arxiv.org/abs/2501.08111).
 
 ## License
 
-TODO(setup): the SPDX identifier, or `other` with a link to the terms. Say who
-holds the rights and what a reuser has to attribute.
+CC BY 4.0, [legal code](https://creativecommons.org/licenses/by/4.0/legalcode). Attribute as "Satellogic EarthView, © Satellogic, CC BY 4.0".
 
-## Provenance
+## Maintainer
 
-TODO(setup): where the data came from. Say whether this catalog is the official
-publication from the producing organization, or a mirror of someone else's data.
-If it is a mirror, link the upstream and say how often it syncs.
-
-## Access
-
-TODO(setup): one query someone can run without downloading anything, against a
-real published file. Run it before you paste it.
-
-```sql
--- Example shape. Replace the URL and the columns with your own.
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT count(*) FROM 'https://example.invalid/prefix/collection/data.parquet';
-```
+[Portolan Mirrors](https://source.coop/portolan-mirrors/satellogic-earthview), nissim@radiant.earth. The catalog is built from the
+[source repository](https://github.com/portolan-mirrors/satellogic-earthview). Report problems in its [issue tracker](https://github.com/portolan-mirrors/satellogic-earthview/issues).

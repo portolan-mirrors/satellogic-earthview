@@ -1,0 +1,204 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "zone-49n",
+  "collection": "earthview",
+  "bbox": [
+    109.78146907100087,
+    22.222762327449946,
+    114.81885021437769,
+    51.59066155153221
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          109.78146907100087,
+          22.222762327449946
+        ],
+        [
+          114.81885021437769,
+          22.222762327449946
+        ],
+        [
+          114.81885021437769,
+          51.59066155153221
+        ],
+        [
+          109.78146907100087,
+          51.59066155153221
+        ],
+        [
+          109.78146907100087,
+          22.222762327449946
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "title": "EarthView tiles in UTM zone 49N",
+    "description": "The index partition for UTM zone 49N: 24,830 tiles over 22,654 locations, captured 2022-07-23 to 2022-12-23. The COGs these rows link to are in EPSG:32649. The partition itself is in OGC:CRS84.",
+    "datetime": null,
+    "start_datetime": "2022-07-23T03:12:42.231101Z",
+    "end_datetime": "2022-12-23T02:55:00.572637Z",
+    "table:row_count": 24830,
+    "table:primary_geometry": "geometry",
+    "table:columns": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": "STAC object type. `Feature` in every row."
+      },
+      {
+        "name": "stac_version",
+        "type": "string",
+        "description": "STAC version the publisher wrote in the item JSON, `1.0.0`."
+      },
+      {
+        "name": "stac_extensions",
+        "type": "list<string>",
+        "description": "Schema URLs of the STAC extensions the publisher declared: projection v1.1.0, eo v1.1.0, view v1.0.0 and grid v1.1.0."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "The publisher's item id, unique per row: `<YYYYMMDD>_<HHMMSS>_SN<n>_<zone>_<easting>_<northing>`. The date and time are the acquisition time in UTC, `SN<n>` names the satellite, and the rest repeats `grid:code`."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Footprint of the 384 by 384 m tile as a polygon in OGC:CRS84 longitude and latitude. The publisher reprojected it from the tile's UTM grid, so the square is slightly rotated."
+      },
+      {
+        "name": "bbox",
+        "type": "struct<xmin, ymin, xmax, ymax>",
+        "description": "Bounding box of `geometry`, in degrees. It is the GeoParquet covering column, so a filter on it skips row groups."
+      },
+      {
+        "name": "links",
+        "type": "list<struct<rel, type, href>>",
+        "description": "The publisher's links for the item: `self` (its item JSON in the publisher's bucket), `parent` (the day catalog) and `root` (the publisher's STAC root)."
+      },
+      {
+        "name": "assets",
+        "type": "struct",
+        "description": "The four assets of the item, as the publisher wrote them. `analytic` is the top-of-atmosphere (TOA) reflectance COG, 4 bands (red, green, blue, near-infrared) of UInt16. `visual` is the visual COG, 3 bands (red, green, blue) of Byte. `preview` is a 128 px PNG and `thumbnail` a 32 px PNG. Each has `href`, `type` and `roles`. The two COGs also have `eo:bands`. Read the hrefs from `assets.analytic.href` and `assets.visual.href`."
+      },
+      {
+        "name": "gsd",
+        "type": "double",
+        "description": "Ground sample distance in metres. `1.0` in every row."
+      },
+      {
+        "name": "proj:epsg",
+        "type": "string",
+        "description": "EPSG code of the tile's UTM zone, the CRS of both COGs, for example `32611` for zone 11N. The publisher wrote it as a string, not an integer."
+      },
+      {
+        "name": "platform",
+        "type": "string",
+        "description": "The Satellogic satellite that captured the tile, for example `newsat27`."
+      },
+      {
+        "name": "grid:code",
+        "type": "string",
+        "description": "The location: `<zone>-<easting>_<northing>`, the UTM zone and the upper-left corner of the 384 m tile in metres. Every revisit of a location has the same value, so it is the key for counting locations and revisits."
+      },
+      {
+        "name": "satl:altitude",
+        "type": "double",
+        "description": "Satellite altitude at capture, in the unit given by `satl:altitude_units`."
+      },
+      {
+        "name": "satl:altitude_units",
+        "type": "string",
+        "description": "Unit of `satl:altitude`. `km` in every row."
+      },
+      {
+        "name": "satl:product_name",
+        "type": "string",
+        "description": "Satellogic product name. `L1` in every row. The publisher's [dataset page](https://satellogic-earthview.s3.us-west-2.amazonaws.com/index.html) calls it \"Product name (Satellogic product)\" and defines it no further."
+      },
+      {
+        "name": "view:azimuth",
+        "type": "double",
+        "description": "Viewing azimuth angle in degrees, as the STAC view extension defines it."
+      },
+      {
+        "name": "view:off_nadir",
+        "type": "double",
+        "description": "Off-nadir angle in degrees: the angle between straight down and the satellite's line of sight. 0 is a vertical view."
+      },
+      {
+        "name": "view:sun_azimuth",
+        "type": "double",
+        "description": "Sun azimuth angle in degrees, clockwise from north."
+      },
+      {
+        "name": "view:sun_elevation",
+        "type": "double",
+        "description": "Sun elevation angle in degrees above the horizon."
+      },
+      {
+        "name": "license",
+        "type": "string",
+        "description": "SPDX licence id the publisher wrote in each item. `CC-BY-4.0` in every row."
+      },
+      {
+        "name": "datetime",
+        "type": "timestamp with time zone",
+        "description": "Acquisition time, UTC."
+      },
+      {
+        "name": "providers",
+        "type": "list<struct<name, roles, url, description>>",
+        "description": "The publisher's provider list: Satellogic (processor, producer, licensor) and Amazon Web Services (host)."
+      },
+      {
+        "name": "proj:shape",
+        "type": "list<int64>",
+        "description": "Raster size in pixels, rows then columns. `[384, 384]` in every row."
+      },
+      {
+        "name": "proj:transform",
+        "type": "list<double>",
+        "description": "Affine transform of the COGs in UTM metres, `[1, 0, easting, 0, -1, northing, 0, 0, 1]`."
+      }
+    ]
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "../index/zone=49N/items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Tile index partition, UTM zone 49N (STAC-GeoParquet)",
+      "description": "One row per EarthView tile in UTM zone 49N, with the publisher's item fields and the URLs of its COGs.",
+      "file:size": 1926533,
+      "file:checksum": "12200a3292efa12b11dcb4d47ffc9cc1bc228c497d529ce1acb873e177a538697487"
+    }
+  }
+}

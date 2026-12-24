@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Month of acquisition",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../coverage.pmtiles",
+      "attribution": "Satellogic EarthView, © Satellogic, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "source": "data",
+      "source-layer": "cells",
+      "maxzoom": 10,
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "top_month"
+          ],
+          "2022-07",
+          "#4e79a7",
+          "2022-08",
+          "#59a14f",
+          "2022-09",
+          "#edc948",
+          "2022-10",
+          "#f28e2b",
+          "2022-11",
+          "#e15759",
+          "2022-12",
+          "#b07aa1",
+          "#bbbbbb"
+        ],
+        "fill-opacity": 0.85,
+        "fill-outline-color": "rgba(0,0,0,0.15)"
+      }
+    },
+    {
+      "id": "locations",
+      "source": "data",
+      "source-layer": "locations",
+      "minzoom": 10,
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "first_month"
+          ],
+          "2022-07",
+          "#4e79a7",
+          "2022-08",
+          "#59a14f",
+          "2022-09",
+          "#edc948",
+          "2022-10",
+          "#f28e2b",
+          "2022-11",
+          "#e15759",
+          "2022-12",
+          "#b07aa1",
+          "#bbbbbb"
+        ],
+        "fill-opacity": 0.85,
+        "fill-outline-color": "rgba(0,0,0,0.3)"
+      }
+    }
+  ]
+}
