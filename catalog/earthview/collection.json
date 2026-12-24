@@ -505,7 +505,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T19:24:33Z",
+  "updated": "2026-12-24T19:59:15Z",
   "partition:scheme": "hive",
   "partition:strategy": "attribute",
   "partition:keys": [
@@ -670,8 +670,8 @@
       ],
       "title": "Coverage tiles (PMTiles, built from the index)",
       "description": "Vector tiles with two layers: `cells`, an aggregate grid for zooms 0 to 9, and `locations`, one polygon per 384 m location for zooms 10 to 13.",
-      "file:size": 211502818,
-      "file:checksum": "1220189e99d40af26b00d0c83b9b4df746f4cd1e16a5296fad0be78c192e36fcf4dd"
+      "file:size": 211502819,
+      "file:checksum": "12206c38232c753f871982636dc797a6e2ca75a7e2d9124b842aa9456389a07d3ac8"
     },
     "style-coverage": {
       "href": "./styles/coverage.json",
