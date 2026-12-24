@@ -4,19 +4,18 @@
 Every number the generated READMEs and STAC metadata state comes from this
 file, and every number in it comes from a query over the built partitions.
 
-    python3 tools/compute_stats.py <data_dir> <shard_dir> <stac_days_dir>
+    python3 tools/compute_stats.py <data_dir> <stac_days_dir>
 
-`synced`, the `updated` time of the mirror, is when the newest item shard
-was fetched. <stac_days_dir> is what tools/list_items.py wrote; its
-manifest.json gives the day catalogs it read and the items they link. The coverage build must have
-run first, because the catalog states its counts.
+<stac_days_dir> is what tools/list_items.py wrote. Its manifest.json gives
+`synced`, the `updated` time of the mirror (when the publisher's STAC was
+read), and the day catalogs and items that traversal found. The coverage
+build must have run first, because the catalog states its counts.
 """
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
-
-from datetime import datetime, timezone
 
 import duckdb
 
@@ -34,8 +33,10 @@ def multihash(path: Path) -> str:
     return "1220" + h.hexdigest()
 
 
+# A GitHub runner has 16 GB; tools/sync.py sets a lower limit there.
+MEM = os.environ.get("EARTHVIEW_DUCKDB_MEMORY", "32GB")
 con = duckdb.connect()
-con.execute("SET threads=16; SET memory_limit='32GB'; SET TimeZone = 'UTC'")
+con.execute(f"SET threads=16; SET memory_limit='{MEM}'; SET TimeZone = 'UTC'")
 con.execute(f"CREATE VIEW t AS SELECT * FROM read_parquet('{glob}', hive_partitioning=true)")
 
 
@@ -48,8 +49,6 @@ def rows(sql):
 
 
 s = {}
-newest = max(f.stat().st_mtime for f in Path(sys.argv[2]).glob("shard-*.ndjson.gz"))
-s["synced"] = datetime.fromtimestamp(int(newest), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 s["items"], s["regions"] = one('SELECT count(*), count(DISTINCT "grid:code") FROM t')
 s["captures"] = one("SELECT count(DISTINCT regexp_extract(id, '^(\\d{8}_\\d{6}_SN\\d+)', 1)) FROM t")[0]
 s["acquisition_days"] = one("SELECT count(DISTINCT datetime::DATE) FROM t")[0]
@@ -90,10 +89,9 @@ if bad:
 
 zones = {}
 # What tools/list_items.py measured during its traversal.
-manifest = json.loads((Path(sys.argv[3]) / "manifest.json").read_text())
+manifest = json.loads((Path(sys.argv[2]) / "manifest.json").read_text())
 s["day_catalogs"], s["linked_items"] = manifest["day_catalogs"], manifest["items"]
-newest = max(f.stat().st_mtime for f in Path(sys.argv[2]).glob("shard-*.ndjson.gz"))
-s["synced"] = datetime.fromtimestamp(int(newest), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+s["synced"] = manifest["listed"]
 for z, n, r, x0, y0, x1, y1, t0, t1, epsg in rows("""
     SELECT zone, count(*), count(DISTINCT "grid:code"),
            min(bbox.xmin), min(bbox.ymin), max(bbox.xmax), max(bbox.ymax),

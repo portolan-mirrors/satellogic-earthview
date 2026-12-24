@@ -1,0 +1,469 @@
+{
+ "root": "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/catalog.json",
+ "listed": "2026-12-24T17:02:15Z",
+ "day_catalogs": 183,
+ "items": 7095985,
+ "etags": {
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-01/catalog.json": "\"c4087b61fcb8d95ad01f9fb9a635dce2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-02/catalog.json": "\"9d375f756f039df81bf717066a4e4f7a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-03/catalog.json": "\"75f0bbcfd0a84b6c5b85db228dbee228\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-04/catalog.json": "\"d8f5020ba097ae6fae514eb31bfa6226\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-05/catalog.json": "\"9b930836d7f00beb3ee3ec68a0198bc0\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-06/catalog.json": "\"8974ff223b4bd2c280009902f4c20950\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-07/catalog.json": "\"f3651d39b820ea7c44a1a0816c10a4e4\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-08/catalog.json": "\"0baf702152858607ff62b386136fdf7d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-09/catalog.json": "\"9e42987702e919f2991d333c7360ab48-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-10/catalog.json": "\"dcab1f07181d0e6017e66bdfb85ab3e3\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-11/catalog.json": "\"f6b26a9611a96d6557c9e83d34a86a2a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-12/catalog.json": "\"63a405acccb5d12542e33e04778764ec\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-13/catalog.json": "\"d96f8edfceaf2b4499b2ed7d663a609d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-14/catalog.json": "\"575049c9cf55818c5cd835321aa196a5\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-15/catalog.json": "\"bd2700d0f12e2e0919e4a3d42298c74b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-16/catalog.json": "\"59252ffda6413c660399c4eba280b647\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-17/catalog.json": "\"d5887c39ea35e15092081c085dcd0422\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-18/catalog.json": "\"cc14c130a5a273ab161cf1a615627c51\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-19/catalog.json": "\"9b62582c9cef5000cd99e8d156d74c09\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-20/catalog.json": "\"2a2ea52d12a7b66107eefff1e3802ca5\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-21/catalog.json": "\"0ec15e541fdcf8b21f807f9360c84636\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-22/catalog.json": "\"24908188d5bd5ba50a60aeb23163b1d7\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-23/catalog.json": "\"853ea6de0e248768b8577804e3c2e922\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-24/catalog.json": "\"f95632c18ee04b542c8438bbcccb93d4\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-25/catalog.json": "\"ec309b97457bb53fadcd8146dd75acaa\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-26/catalog.json": "\"a42acd9d9ec8986719d22f4b204a0c62\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-27/catalog.json": "\"788077975823230f53334af7a1d669a0\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-28/catalog.json": "\"d52e68261ea75e5d0b770460e810f945\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-29/catalog.json": "\"52067091f17c1bf91ced53580d9c27b7\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-30/catalog.json": "\"3b3c1be2932d8efcf93fa92d878f9e95\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-07/2022-07-31/catalog.json": "\"34abad7402f9067350c8620352372d55\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-01/catalog.json": "\"68eb9cf1526743d659bb9d3586798798\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-02/catalog.json": "\"06ed887cf19a56f1fa7499cbd0a4df33\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-03/catalog.json": "\"5b0617eabe9a3a565120328edd436b20\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-04/catalog.json": "\"74403ea14fcbdcc35a8cdde12ffbf410\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-05/catalog.json": "\"a88d619ad164289ef89a756916f22bd1\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-06/catalog.json": "\"398d39e745bd78d89da70b1fffe61e08\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-07/catalog.json": "\"3b6c8645da3fbf260e9c0ca80ee175ae\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-08/catalog.json": "\"dc9cffa3eef04769ae52376fc684d499\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-09/catalog.json": "\"0af784b66fac9acc8b51fc1658b25708\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-10/catalog.json": "\"5910404ab934959cb669dc270e2ebb17\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-11/catalog.json": "\"9dd6ed9350a87d88762027c42d60c441\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-12/catalog.json": "\"3c9178274c1bb61870cbc2735b615273\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-13/catalog.json": "\"44d18f913039f1ec929543467fc335ab\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-14/catalog.json": "\"78f954a79e54ed48b715056c9b3b0fe4\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-15/catalog.json": "\"750ca6a787d2b1bc2a7683daadca29d4\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-16/catalog.json": "\"dc1076d037c31de5496fa4749f33e469\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-17/catalog.json": "\"33c6c535be9617dc1095705084cf4905\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-18/catalog.json": "\"111aa9f0cdbf9fc90b0ac952be014956\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-19/catalog.json": "\"cfb46163c844e79319d362067412512f\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-20/catalog.json": "\"bd6615bae4a337dd772c2cd8c55d6c1f\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-21/catalog.json": "\"4504ce86f77b1906c2dab489d045bfd4\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-22/catalog.json": "\"8b7cb974b2f4f7d356f26e6141c1d70b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-23/catalog.json": "\"b94f1c65ef30f060f5db787ec310c52b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-24/catalog.json": "\"fe0f8359606950b8f3ad25bbce513a83\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-25/catalog.json": "\"fe8eba30ef84d1414a172d909c6aaac1\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-26/catalog.json": "\"33e2317167f39cf5b97c5290e6e543f8\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-27/catalog.json": "\"295b4845db172a5ec37a0f66f98e722c\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-28/catalog.json": "\"35afd8b6e90cfbdf31d6ef0bb0578ae9\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-29/catalog.json": "\"37c25897ebd26ef8fd8b80945d3d3690\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-30/catalog.json": "\"f4226fbe2f020ec76e9c25280458ef7b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-08/2022-08-31/catalog.json": "\"05c2eb631b2e23f17fbb5560d1202fe9\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-01/catalog.json": "\"3a39b3933c8460fb8a457301f0722874\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-02/catalog.json": "\"d7602dfcdcbd34a58d9cb0ca93da366c\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-03/catalog.json": "\"75dedf335009b267f00c3475ce341e1a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-04/catalog.json": "\"a50510a2ff881a91eac92b9ffb6e58c0\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-05/catalog.json": "\"524a2e987b4958a00632671b5e289948\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-06/catalog.json": "\"08281317563af29f6e74909395eb1d4f-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-07/catalog.json": "\"dbe70eb93d63d3eb059907a139542a2b-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-08/catalog.json": "\"ffb23ff85db5b5da724d8179b2990bc3\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-09/catalog.json": "\"ca98251636867837278f3125d79694d6\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-10/catalog.json": "\"87a7b3a89c2897b06e144d585d38ac10\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-11/catalog.json": "\"abb04369cfbee0ede254a598bf089f8e\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-12/catalog.json": "\"d94b024ebe4d2fcf07971369184a6787\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-13/catalog.json": "\"fbe1fd25fcf331384be68113d4e71026\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-14/catalog.json": "\"4f3106050efc879d2e1bdeedba3deac0\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-15/catalog.json": "\"5bf7578624a9e528c6dcb59d4220ae60\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-16/catalog.json": "\"76afdea2794030876f7eadae49d9b865\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-17/catalog.json": "\"76f3ca96aacb6f5b1ff6626e796bdc3e\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-18/catalog.json": "\"129c9957ecaaa610f3a8bdb9700cfd36\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-19/catalog.json": "\"f2985420e6638aba8ddeb61d1ecd4f27\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-20/catalog.json": "\"1a004a4ad0d5b37bede32390f5009233\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-21/catalog.json": "\"6ad1bb1513e58c5b12800db4421b3f1b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-22/catalog.json": "\"9f4aad20f782c35994bfa4660beb9468\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-23/catalog.json": "\"d66dccca36cf01702d1b79b2d5544c24\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-24/catalog.json": "\"bafb618b66b245b6b0e11ad040216c9b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-25/catalog.json": "\"186c1d5aa6c91cfe8183d3dcf2c015c0\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-26/catalog.json": "\"73aaa39098fde1d35a8647617e0b76e9\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-27/catalog.json": "\"445ab449ab4bee179447f613fd43ccde\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-28/catalog.json": "\"e890395e71e43f5fc5df364c094e69e6\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-29/catalog.json": "\"1a35211b011a2b8d1137cf8edc8d58f8\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-09/2022-09-30/catalog.json": "\"30a6dbefccd47c14d85bc97f2cfd1936\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-01/catalog.json": "\"283a2765f2622205ea33ae4560d9b147\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-02/catalog.json": "\"7a180410ed0458dcbe70fedd9d41539f\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-03/catalog.json": "\"4523bc9a39bd2971ae679cc2ba407cb3\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-04/catalog.json": "\"5fe4b50c4619320c52990938d65072cf\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-05/catalog.json": "\"bbe530893a58a114d099c5c62909b03a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-06/catalog.json": "\"9b09c281ad88759a0e01e7fe557f552f\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-07/catalog.json": "\"d37a21b1d45db12d3dce2f0ba927a1a7\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-08/catalog.json": "\"390d83e7bfd23de9c8e7b925a9184c32\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-09/catalog.json": "\"9759094790116db40c739440eeaf5a8c\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-10/catalog.json": "\"165d3c1ca5d8c6ae38a6173b783ccf67\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-11/catalog.json": "\"a0b75ad03af74a964b7ae3aa1f1c8393\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-12/catalog.json": "\"c8886459aea9fe23703d3c647e1b2080\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-13/catalog.json": "\"62db15c72f8a493f97b298d1d786b164\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-14/catalog.json": "\"44b410b594172b24b2f6fc583cb80160\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-15/catalog.json": "\"f2a438c49ae893694651a37400ed2897\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-16/catalog.json": "\"f1a7f5993f894a6b9520bc9c662ed6da\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-17/catalog.json": "\"80f326408b7db1ac96ab5491e90c4cf1\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-18/catalog.json": "\"82903a5105630a383ea0163354fa0c3d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-19/catalog.json": "\"93c6ab6df1f3e6a4f8a47c3796509d0d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-20/catalog.json": "\"f9570d71bd955dd77f82db7f4d057d41\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-21/catalog.json": "\"5b89b66521fae76c64dc39abff35398b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-22/catalog.json": "\"b688db5664e2fe44d0f5e1bf7dd737da\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-23/catalog.json": "\"bdade4fd7e14aad8ce967dc39605ba1b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-24/catalog.json": "\"54e5d7fec8ef11da4263c4cea12c0c3a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-25/catalog.json": "\"de5329c508184db4d3d8744510ea3ed8\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-26/catalog.json": "\"d3580c10a73fe0a677c34953b1923392\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-27/catalog.json": "\"eef7b1dc379d497ec559984b4e718df1\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-28/catalog.json": "\"7a6cb08b17dea78c5e9fdff115ec5915\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-29/catalog.json": "\"30bc32ecd6e25cae38c08ca313994425-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-30/catalog.json": "\"4315d3fb88f0431b14200985654bfa52-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-10/2022-10-31/catalog.json": "\"0fcfadd2e525ba5435d17a0ab34a285f\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-01/catalog.json": "\"759b832354c1ebc2076f78f44f3cfa99\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-02/catalog.json": "\"1ef288907a9e3bc73b64dce2d372a911\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-03/catalog.json": "\"57a0ced8f3a521e866ef025765d218f2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-04/catalog.json": "\"7bb06816cfa2b752150ceb7d3ea3f899\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-05/catalog.json": "\"cb212697861e2550489bd3eb20b01254\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-06/catalog.json": "\"e8941a194433e53878a78fd1450dce69\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-07/catalog.json": "\"38b774b1506c41263b828cdab7a5c015\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-08/catalog.json": "\"98cc3d36a9317cb8e684d2ad320d3fce\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-09/catalog.json": "\"114fcdee10f9cc86d34507e5a6335a7b-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-10/catalog.json": "\"974099f585bc6a65ee0ade187eedfe18\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-11/catalog.json": "\"e29cb63bb29fdc824390303f59e9fb61\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-12/catalog.json": "\"86379901da3e4c5210b818133f0421e8\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-13/catalog.json": "\"1585ac05ea1b9517aa18a691f86d5a1d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-14/catalog.json": "\"fcca20d01cbe3969de4d9078657fef22-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-15/catalog.json": "\"d3e6f58326dcfc746dca8d21db789bcc\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-16/catalog.json": "\"6aa7aa778d1f22a580e5de0afad323ec\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-17/catalog.json": "\"f8e3026e2db418f47acdd8102b6e5452\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-18/catalog.json": "\"d1b9c5bfc8fba9f488a5f3ad0d8f7e01\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-19/catalog.json": "\"fac7f283819026a550ab002dfed756ec\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-20/catalog.json": "\"2c1e0a679dbf8fef9e60ec4e117e5682\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-21/catalog.json": "\"0b65ad35f1bfcee268eb9e02fdd3f845\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-22/catalog.json": "\"020170ba344c5cff93a4b49520e47385\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-23/catalog.json": "\"4368360f1483f002f3ec1b54251d5b09\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-24/catalog.json": "\"637ad3961f4201b61560ecc7bcca7b60\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-25/catalog.json": "\"c69576015c74a661587f3a333e846690\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-26/catalog.json": "\"a492ef9d707673c43e8a0cc7496d22f6\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-27/catalog.json": "\"7b72002e65236b8d9f57c85ec33cec84\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-28/catalog.json": "\"ded09509a2cefc99940e5ffabd6a5126\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-29/catalog.json": "\"9c6315955db189729d0406fbd7cca1a7-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-11/2022-11-30/catalog.json": "\"23fc2a255d2a2d8f651c6cd14d6b1765\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-01/catalog.json": "\"23118d6e5f443a15733a32e37e56b7ad\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-02/catalog.json": "\"1b46a847fea92f5a63dda97a89be5f5b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-03/catalog.json": "\"43305995c29c682954c510085b872657-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-04/catalog.json": "\"b35a4378da1a02a0fa468b9d1a062978\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-05/catalog.json": "\"58e21e7fdac4c414c16f6e37caee508b\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-06/catalog.json": "\"e6877bc6c98f26b5751d1aa7aa3066ec-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-07/catalog.json": "\"3aa2c14f3ce6a2cd76536b2621707d58\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-08/catalog.json": "\"26292a040c6b8343e64f9426ff45ae75\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-09/catalog.json": "\"15959db73d0cc9286956d56233a33c4a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-10/catalog.json": "\"7dfbb87fec1fe665ef0d672668598c1d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-11/catalog.json": "\"769c8540190174add09e8036b1b6483a\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-12/catalog.json": "\"b1f6a98b4b27a202637ce8f80bc535d4\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-13/catalog.json": "\"e8f3237ca2dd93b24c44e91e083d6a6c\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-14/catalog.json": "\"878f5371e1579c51725b8d07edf3c784-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-15/catalog.json": "\"d7c57654fdb5a748a8b6713974ac83a2-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-16/catalog.json": "\"e560d596936c31ce6d2b2beace11114b-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-17/catalog.json": "\"ae2a33a480aed35dabfaef6b67548ba8-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-18/catalog.json": "\"bd557d115f5fac94d9b3a854f12381f1\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-19/catalog.json": "\"8bf84799aef24f8a96f15d8054297544-2\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-20/catalog.json": "\"28758d3d52e62c024a459497cbd62c63\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-21/catalog.json": "\"0177d77afef756cb8a8dc9490cad7e32\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-22/catalog.json": "\"64c5f7891eb7d048610db23b2e4305de\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-23/catalog.json": "\"1f5a7485456e3761bd800539444a7d1e\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-24/catalog.json": "\"5f0832b8c0a6088d4a9572f8a8adc05f\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-25/catalog.json": "\"bc10b4329a01bec63b1d60ca39dbaebf\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-26/catalog.json": "\"f52f2d35d3f0ff4a4bc808af0e0cac01\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-27/catalog.json": "\"f14f314f7bc9392622860c26c9a4e29d\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-28/catalog.json": "\"52f4594e4e7e14d8c372a8a08506c278\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-29/catalog.json": "\"41e232d37d183eb973567b3e3f80755c\"",
+  "https://satellogic-earthview.s3.us-west-2.amazonaws.com/stac/2022/2022-12/2022-12-30/catalog.json": "\"4a3eccf6d6abf534e1703a0a70673f33\""
+ },
+ "zones": {
+  "04N": {
+   "items": 1209,
+   "sha256": "867352b19a6a99fdcda0b680aaf7db0b9e25b9f82a4010658a3b84ff085485aa"
+  },
+  "08N": {
+   "items": 1407,
+   "sha256": "6a14eaea622748044dedc65dd2b4224c48a51d6caa990ccb5d1429f162b3073a"
+  },
+  "09N": {
+   "items": 1402,
+   "sha256": "df6eed6b02abaeccc27591f8a7d3f88c4945abaa2e097509854ecb4f07beddd1"
+  },
+  "10N": {
+   "items": 123558,
+   "sha256": "e84f172f0cc252e9a8419f2bfa20a7797cf2c12ff0a3b0ff78cac4527ac294f9"
+  },
+  "11N": {
+   "items": 355553,
+   "sha256": "c656616a1e3686945d4cf0b964301806a629db4b2c2370b00c47b276da586f4d"
+  },
+  "12N": {
+   "items": 168211,
+   "sha256": "c278ba4b034225f88dc7a9eda4f2187786c5bbfdedbbe442f4c97821f35dbfb4"
+  },
+  "13N": {
+   "items": 193347,
+   "sha256": "cc6b412bea06f83ccfc219afa8c079eec5e02735ce5f5929dfa84a5e8e94df46"
+  },
+  "14N": {
+   "items": 302963,
+   "sha256": "3d65ca055fb1c7bb2f45afb17351f19268ba41da3a5907b9a9e1450b34c5ec62"
+  },
+  "15N": {
+   "items": 86160,
+   "sha256": "b99934750ecc8f4af6de653822c4f29c4138450c3b1986a9dab69a02369dbb3a"
+  },
+  "16N": {
+   "items": 116368,
+   "sha256": "5bf1d1f0ba26d8ffe3f53c03a59c863a5e3341fb0ccc3c3aba1f55ecb3298df7"
+  },
+  "17N": {
+   "items": 47257,
+   "sha256": "b828a0bc06d7a410f0fc191bfa3b1c05d002b9db4ad21641fafcb7a9411dbf47"
+  },
+  "17S": {
+   "items": 11859,
+   "sha256": "e64bab8f621db7c5333586ee4b5a246d009448baf03e6efe721147c0283757eb"
+  },
+  "18N": {
+   "items": 22511,
+   "sha256": "c3ebe37bfb2b90ccae4da6ade1ecf6191010b6b1188872d6fa30aaa94d8f8dad"
+  },
+  "18S": {
+   "items": 71602,
+   "sha256": "7504dfc3812a804dee8110fb519fac6993efd5598a4ef5cec82cdeb3659f446b"
+  },
+  "19N": {
+   "items": 26423,
+   "sha256": "ec1fb8281ce5f6ae690cf6c8cfbf92c9edcfaff694fe64c450cebe7e125faabe"
+  },
+  "19S": {
+   "items": 50985,
+   "sha256": "09029e56e5fac15fad27c6f5282481ad824bae3b05e4c15babeaa4925cb1be69"
+  },
+  "20N": {
+   "items": 52348,
+   "sha256": "771c5d5b82fb13409cea89cbc67742a14004c4655e955c680e3168d6c410693d"
+  },
+  "20S": {
+   "items": 126590,
+   "sha256": "60f5cfa73c25104cedb24d6b08ced774fa80431453146d7a7972026b2285978c"
+  },
+  "21N": {
+   "items": 2538,
+   "sha256": "6f308cabfd328d737c7560e4c00173f2e014857de242650f23c0836a2cfb701c"
+  },
+  "21S": {
+   "items": 153223,
+   "sha256": "7a8064fc914acc1f4eb47204f7c18b6ade1bc60807939b81e1f62c0e2d86b84a"
+  },
+  "22S": {
+   "items": 19788,
+   "sha256": "6db04627c7d4ab13cda8e0967e6afcb311cc1d52f52e4e0565e9a73f43ca7180"
+  },
+  "23S": {
+   "items": 182773,
+   "sha256": "f80c44448a49cf42c69c119a92e22736d21967eda0ed26321c2917c2cb047e0b"
+  },
+  "24S": {
+   "items": 2802,
+   "sha256": "3c67954189af02be72e81b077572d48cfe254745765b4f87c991dc0bf1de07de"
+  },
+  "25S": {
+   "items": 2538,
+   "sha256": "3c839d30fb62d5fdff21560587b88d2624735d90c88a800a33efb51c7d191bd1"
+  },
+  "27N": {
+   "items": 8736,
+   "sha256": "5c344c374bd7efca06828640ec467757cfd6554872b620880ca4fa927d9db153"
+  },
+  "28N": {
+   "items": 113632,
+   "sha256": "fbc06d1b576f184739fdb87a11037dfe271336cba602a6fa7256e7f9c8617046"
+  },
+  "29N": {
+   "items": 122405,
+   "sha256": "206ef68c0fa299e41895638a9bf04378a5c9d4d616c51728ec97861d4df9e2e3"
+  },
+  "30N": {
+   "items": 271348,
+   "sha256": "13e38f7c7757777dfb97c9ea5568a40b140b5554770d4f868fe19b942a748747"
+  },
+  "31N": {
+   "items": 165370,
+   "sha256": "33d721df0fbb117f1340f5c5d12bfa52204351175398cbf80b2ec96bcae62d78"
+  },
+  "32N": {
+   "items": 51963,
+   "sha256": "3e93829b7fa13f33a9708e89559f86ffbe557e3600da934296b823977d165dc1"
+  },
+  "32S": {
+   "items": 7979,
+   "sha256": "637fbf016ed6b4c8f22b89fa035e36566589ae9f25b8dd6e7e1bd5f3eaa0f4b5"
+  },
+  "33N": {
+   "items": 145555,
+   "sha256": "6aac0308746657005db1ec5f9e9950539a1ef858081db36a96a78889c165141d"
+  },
+  "33S": {
+   "items": 49442,
+   "sha256": "bdd3beab372daa9132f4b32ef8f7c1041695741b9bb2070751276fd7a7bcb14f"
+  },
+  "34N": {
+   "items": 219126,
+   "sha256": "e10ca91fe8d581cff87e552574cac2769ea8e077920b9e9f40335b0c7934b63f"
+  },
+  "34S": {
+   "items": 13264,
+   "sha256": "5322aabc89c8fe495683d23e9e2a191c4e81065fbfc8e8175505d030aa19e2a2"
+  },
+  "35N": {
+   "items": 53814,
+   "sha256": "528b86595029339823b70e01334f4c4eed30fb2b967ca270826f9df7fe3c70b4"
+  },
+  "35S": {
+   "items": 29605,
+   "sha256": "bed08742b1ffc9a3854d99bc995997cf635a059ba0b2ca79b1887c8176f7aaae"
+  },
+  "36N": {
+   "items": 155653,
+   "sha256": "d2f389daee05a5645d8b5f46055c2c36bed7c41d396a4900f66f2db5d50aaf39"
+  },
+  "36S": {
+   "items": 38153,
+   "sha256": "423c2ee963debc443762955343c3e509b79ef3a846d0e4b58dba9357db149ab0"
+  },
+  "37N": {
+   "items": 141067,
+   "sha256": "7900c58f1ee4bb5b2422d999e8794918c9537e61754ae0b7fcb1ff34f2be9504"
+  },
+  "37S": {
+   "items": 1258,
+   "sha256": "ba23ce7f84021b07b00cf430683dc0d8eba2a160ce61a70bd46d9710fdcdff15"
+  },
+  "38N": {
+   "items": 314161,
+   "sha256": "3b71a82993803c17edc03ee43fac4750b519eaa70dc06177dea36b2d075a9dbe"
+  },
+  "39N": {
+   "items": 292879,
+   "sha256": "35e3afc4c96a66119d6b433be149765d4c315b9b5a9ece7d06032bf481d9275b"
+  },
+  "40N": {
+   "items": 707263,
+   "sha256": "4db22e61542b27b49a713fcdc19ea38f1e25b6353f9be2bd34f0baae266cc78e"
+  },
+  "41N": {
+   "items": 135374,
+   "sha256": "88e3df1bedec7fb6d929feb6d4f5304e0516f83381016f03596be278809feb67"
+  },
+  "42N": {
+   "items": 133060,
+   "sha256": "7213dfa97cf020440ef9653ad47c58c9c3622c17c6a56b59b75440777a767895"
+  },
+  "43N": {
+   "items": 171240,
+   "sha256": "847e575778bf7fb9761b413266e4672fa5bb38a5b228b58ab99fd4e4945d7756"
+  },
+  "43S": {
+   "items": 1126,
+   "sha256": "17309d242bc59215e3c07c413830af47c86cd5b99b9c6aec239087db8cc08b02"
+  },
+  "44N": {
+   "items": 199625,
+   "sha256": "447ca362a2355bc0dde8fb5cb9eae35edeac164dbfde2c2f2a804b08b4795254"
+  },
+  "45N": {
+   "items": 107990,
+   "sha256": "b09c87901f4dfcb0ba35e9077cf5196fb7b944e36a4fd120dcce761e5ededf37"
+  },
+  "46N": {
+   "items": 63816,
+   "sha256": "06c9814f74824aa113a1d74bc7a34ddfa0d085cec7c98d0ab1f0980c263cc749"
+  },
+  "47N": {
+   "items": 56888,
+   "sha256": "9e180ebb672a71a41a29de2bd833d64145e3347553ce4b6f3b663b8670f32955"
+  },
+  "48N": {
+   "items": 37683,
+   "sha256": "230eec07b9eed115146bc7d2a462663bced693bfd10afea56833ccefe868251f"
+  },
+  "49N": {
+   "items": 24830,
+   "sha256": "5fb4658d11705488f2c4392da831b458346c65de7aaca6c947b09dbcbc5b183e"
+  },
+  "50N": {
+   "items": 114168,
+   "sha256": "bc13a4090e07c332a92a647a53b1a0df9d5904c81ae38cb5b28b979a0f21b378"
+  },
+  "50S": {
+   "items": 182270,
+   "sha256": "524fbce20964ef6018fe2ed71dd1534ecff8e562bfeea28ebce15314f2829303"
+  },
+  "51N": {
+   "items": 30723,
+   "sha256": "ab61ee9af5e572c2ef249630eafa76550d3a33c01073534371987272a217dd27"
+  },
+  "51S": {
+   "items": 34516,
+   "sha256": "08635637be79b228b8c4c6e51f706fc40015e9b5a5027463158f921024f61e21"
+  },
+  "52N": {
+   "items": 80805,
+   "sha256": "04d144438e65d2452011a280f6dada192dd03342f72bc0f4d9b8a67d3cff4587"
+  },
+  "52S": {
+   "items": 2428,
+   "sha256": "6d2a86c83ff6b515b15f1729b003ea5cd76b6cc98dd297d68306ff1ee9c20920"
+  },
+  "53N": {
+   "items": 44669,
+   "sha256": "220fce987de770b00461a0f599f7ab9acb550e65ea6c8ff570bf7ab03c74bf21"
+  },
+  "53S": {
+   "items": 13096,
+   "sha256": "2756825c00c51cd385c44d0755b7a65c86eab320ef210a0aa5753b57ccb8ed7a"
+  },
+  "54N": {
+   "items": 50028,
+   "sha256": "91001273e0e30349b2504d6796b7e514413c0d68f256d4d9bb62cdc12d48a1fa"
+  },
+  "54S": {
+   "items": 71892,
+   "sha256": "4d618dc94297f512e87d133d667ef4f8a7d916fc9901cd732ba566fecc184457"
+  },
+  "55N": {
+   "items": 115569,
+   "sha256": "b05272ade54e37d3d21c9812ac345f136be0da42097ddf84ebe640ede04afebb"
+  },
+  "55S": {
+   "items": 50917,
+   "sha256": "8545268db7c0796d758b072c20a2abe8718bb6c5a461c1ba83756a7642449b01"
+  },
+  "56S": {
+   "items": 164780,
+   "sha256": "0c3016737244a976dd6ef590fa7f2b09da213a00c51583bba28a82420d50cc2d"
+  },
+  "57N": {
+   "items": 163625,
+   "sha256": "f5255aedf16010d839bfecaf40b6a3de026f40c7a6f6e6d35d061befc5155fc1"
+  },
+  "60S": {
+   "items": 18779,
+   "sha256": "2e2f05d1c56a49d2440ddb1fc053cb92edc104432f72cbc585e83473f6f1f1be"
+  }
+ }
+}

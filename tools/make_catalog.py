@@ -640,7 +640,8 @@ revisits (the default), month of acquisition, and off-nadir angle.
 The publisher's [static STAC catalog]({UP_STAC}) has one catalog per day, and each day
 catalog links its item JSON files. `tools/list_items.py` read all
 {S['day_catalogs']} day catalogs, which link {n(S['linked_items'])} items, and
-`tools/fetch_items.py` fetched every one of them, finishing on {SYNCED[:10]}. `tools/build_index.py` converted them to STAC-GeoParquet with no change
+`tools/fetch_items.py` fetched every one of them. The STAC was last read on
+{SYNCED[:10]}, the collection's `updated` time. `tools/build_index.py` converted them to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
 partitions do not add up to the item count. A listing of the publisher's bucket
@@ -655,6 +656,18 @@ this catalog builds its own from the publisher's item JSON. The scripts are in t
 
 This catalog hosts no imagery. Every COG and PNG link points at the publisher's bucket on
 AWS.
+
+## How this catalog stays current
+
+A [weekly job]({REPO}/blob/main/.github/workflows/sync.yml) reads the publisher's root,
+year and month catalogs and checks the ETag of every day catalog against the state of the
+last sync, kept in the repository as `tools/upstream.json`. When nothing moved, it stops
+there. When a day catalog is new or changed, it lists every item again and compares each
+UTM zone's item hrefs. It rebuilds only the zones whose items changed, regenerates the
+coverage map, the counts and this README, runs the same checks as a pull request, and
+publishes the data before the metadata. A failed run publishes nothing and opens an issue
+in the [source repository]({REPO}/issues). An item JSON edited in place under the same
+href, with no change to its day catalog, is not detected.
 
 ## License and citation
 
@@ -686,6 +699,12 @@ them in place and hosts only the index, the coverage map and the documentation.
 | Collection | Holds | Docs |
 |---|---|---|
 | [{STATS_TITLE}]({browser(f'{COLL}/collection.json')}) | {n(N_ITEMS)} tiles over {n(N_REGIONS)} locations in {len(ZONES)} UTM zones, {START[:10]} to {END[:10]}. A STAC-GeoParquet index partitioned by zone, and a coverage map. | [README]({COLL}/README.md) · [agent guide]({COLL}/AGENTS.md) |
+
+## How this catalog stays current
+
+A weekly job checks the publisher's STAC for new or changed day catalogs and rebuilds only
+the UTM zones whose items changed. The [collection README]({COLL}/README.md#how-this-catalog-stays-current)
+describes it. Each collection's `updated` time is when the publisher's STAC was last read.
 
 ## Where the data comes from
 

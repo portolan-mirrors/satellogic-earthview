@@ -21,11 +21,15 @@ Every value is an aggregate of index columns. Nothing comes from the pixels.
     python3 tools/build_coverage.py <data_dir> <work_dir>
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import duckdb
+
+# A GitHub runner has 16 GB; tools/sync.py sets a lower limit there.
+MEM = os.environ.get("EARTHVIEW_DUCKDB_MEMORY", "40GB")
 
 data, work = Path(sys.argv[1]), Path(sys.argv[2])
 work.mkdir(parents=True, exist_ok=True)
@@ -36,7 +40,7 @@ CELLS = [(1.0, 0, 3), (0.1, 4, 9)]
 LOC_MIN, LOC_MAX = 10, 13
 
 con = duckdb.connect()
-con.execute("SET threads=16; SET memory_limit='40GB'; SET TimeZone = 'UTC'")
+con.execute(f"SET threads=16; SET memory_limit='{MEM}'; SET TimeZone = 'UTC'")
 con.execute("INSTALL spatial; LOAD spatial")
 con.execute(f"""
     CREATE TABLE tiles AS

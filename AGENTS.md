@@ -25,6 +25,7 @@ tile rows are the publisher's items, converted with no change to any value.
 |---|---|
 | `catalog/**/*.json`, `catalog/**/README.md`, `catalog/earthview/styles/*.json` | `tools/make_catalog.py`, from `tools/stats.json` |
 | `tools/stats.json` | `tools/compute_stats.py`, from the built index |
+| `tools/upstream.json` | `tools/list_items.py` (its `manifest.json`), copied by `tools/sync.py` or by hand after a full rebuild |
 | `catalog/_assets/icon.png` | `tools/icon.py` |
 | `catalog/earthview/thumbnail.png` | the portolan-thumbnails skill (chiitiler), see below |
 | `docs/cogeo-validation.md` | `tools/validate_cogs.py` |
@@ -47,7 +48,8 @@ tools/list_bucket.sh $W/listing && $PY tools/check_listing.py $W/listing $W/stac
 # 3. Build the partitions into an empty directory, then the coverage tiles and the stats.
 $PY tools/build_index.py $W/items $W/build $W/publish/earthview/index $W/stac-days/item_hrefs.txt
 $PY tools/build_coverage.py $W/publish $W/build
-$PY tools/compute_stats.py $W/publish $W/items $W/stac-days
+$PY tools/compute_stats.py $W/publish $W/stac-days
+cp $W/stac-days/manifest.json tools/upstream.json
 # 4. Generate the catalog. The thumbnail renderer reads the first run's output, so that run
 #    leaves the thumbnail out. Render it (portolan-thumbnails skill), then generate again.
 $PY tools/make_catalog.py --without-thumbnail
@@ -60,13 +62,19 @@ EARTHVIEW_QUERY_LOCAL=1 $PY tests/test_queries.py
 
 `tools/validate_cogs.py` checks one COG per zone with `rio cogeo validate`.
 
-### Publishing
+### Publishing and the sync
 
-Publishing is by hand. The maintainer runs it after a change merges to `main`, because the
-GitHub OIDC trust for this repository is not set up on Source Cooperative. Credentials come
-from `source-coop creds` through the `source-coop-proxy` AWS profile named in
-`catalog.publish.yaml`. Use boto3 from the portolan-cli tool environment; apt boto3 1.34
-fails to sign for the proxy.
+`.github/workflows/sync.yml` keeps the catalog current: a weekly probe of the publisher's
+day-catalog ETags, a rebuild of only the changed zones, and a publish through the org-wide
+OIDC role (`arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`, the same as
+portolan-mirrors/firms-catalog). No repository secret is involved. In CI the workflow
+rewrites `write_prefix` to the bucket behind Source Cooperative
+(`s3://us-west-2.opendata.source.coop/portolan-mirrors/satellogic-earthview`), the same
+objects as the gateway path. `README.md` describes each step.
+
+By hand, the maintainer publishes through data.source.coop with `source-coop creds`, via
+the `source-coop-proxy` AWS profile named in `catalog.publish.yaml`. Use boto3 from the
+portolan-cli tool environment; apt boto3 1.34 fails to sign for the proxy.
 
 ```bash
 PY=~/.local/share/uv/tools/portolan-cli/bin/python
@@ -75,7 +83,8 @@ $PY tools/upload_data.py --confirm && $PY tools/publish.py --confirm
 ```
 
 Upload the data before the metadata that points at it. Neither script deletes.
-`portolan push` is not used.
+`portolan push` is not used. `tools/publish.py` and `tools/upload_data.py` are the
+firms-catalog versions: they prefer credentials in the environment over the profile.
 
 ### The publish boundary
 

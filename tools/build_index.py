@@ -16,11 +16,15 @@ survives. <item_hrefs.txt> is the list tools/list_items.py wrote: the build
 fails unless the items' self links are exactly that list.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import duckdb
+
+# A GitHub runner has 16 GB; tools/sync.py sets a lower limit there.
+MEM = os.environ.get("EARTHVIEW_DUCKDB_MEMORY", "32GB")
 
 PROPS = [
     "gsd", "proj:epsg", "platform", "grid:code", "satl:altitude",
@@ -106,7 +110,7 @@ def main(shards: Path, work: Path, out: Path, hrefs: Path) -> None:
     db = work / "build.duckdb"
     db.unlink(missing_ok=True)
     con = duckdb.connect(str(db))
-    con.execute("SET memory_limit='32GB'; SET threads=16; SET preserve_insertion_order=false")
+    con.execute(f"SET memory_limit='{MEM}'; SET threads=16; SET preserve_insertion_order=false")
     con.execute("SET TimeZone = 'UTC'")
     con.execute("INSTALL spatial; LOAD spatial")
     src = str(shards / "shard-*.ndjson.gz")
