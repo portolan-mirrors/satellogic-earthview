@@ -295,7 +295,11 @@ def make_items() -> list[dict]:
             doc = json.loads(f.read_text())
         except ValueError:
             continue
-        data_href = doc.get("assets", {}).get("data", {}).get("href", "")
+        assets = doc.get("assets") if isinstance(doc, dict) else None
+        data = assets.get("data") if isinstance(assets, dict) else None
+        if not isinstance(data, dict):
+            continue
+        data_href = data.get("href")
         zone = f.stem[5:].upper()
         if (doc.get("type") == "Feature" and doc.get("id") == f.stem
                 and doc.get("collection") == COLL
