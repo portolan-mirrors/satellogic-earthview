@@ -147,7 +147,16 @@ with tempfile.TemporaryDirectory() as t:
 
     wrong = copy.deepcopy(GOOD)
     wrong[0]["assets"]["analytic"]["href"] = wrong[2]["assets"]["analytic"]["href"]
-    expect_failure("asset of another item", build(tmp, wrong), "missing asset href")
+    expect_failure("asset of another item", build(tmp, wrong), "publisher's layout")
+
+    suffix = copy.deepcopy(GOOD)
+    href = suffix[0]["assets"]["analytic"]["href"]
+    suffix[0]["assets"]["analytic"]["href"] = href.replace("_TOA.tif", "-TOA.tif")
+    expect_failure("near-miss file name", build(tmp, suffix), "publisher's layout")
+
+    gone = copy.deepcopy(GOOD)
+    del gone[1]["assets"]["thumbnail"]["href"]
+    expect_failure("missing asset href", build(tmp, gone), "publisher's layout")
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))

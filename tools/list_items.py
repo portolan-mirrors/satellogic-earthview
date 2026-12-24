@@ -3,7 +3,8 @@
 
 The publisher's STAC is root -> 2022 -> month -> day catalogs, and each day
 catalog links its item JSON files. Writes <out_dir>/day-<date>.json for each
-day and <out_dir>/item_hrefs.txt, one sorted href per line.
+day, <out_dir>/item_hrefs.txt with one sorted href per line, and
+<out_dir>/manifest.json with the counts of this traversal.
 
     python3 tools/list_items.py <out_dir>
 """
@@ -47,4 +48,8 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 if len(hrefs) != len(set(hrefs)):
     raise SystemExit("an item is linked from more than one day catalog")
 (out / "item_hrefs.txt").write_text("\n".join(sorted(hrefs)) + "\n")
+# What this traversal read. A cached day file from an earlier run that the
+# STAC no longer links is not counted.
+(out / "manifest.json").write_text(json.dumps(
+    {"root": ROOT_URL, "day_catalogs": len(days), "items": len(hrefs)}, indent=1) + "\n")
 print(f"{len(days)} day catalogs, {len(hrefs):,} items")

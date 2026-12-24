@@ -44,12 +44,16 @@ $PY tools/list_items.py $W/stac-days
 $PY tools/fetch_items.py $W/stac-days/item_hrefs.txt $W/items
 # 2. Cross-check against a bucket listing.
 tools/list_bucket.sh $W/listing && $PY tools/check_listing.py $W/listing $W/stac-days/item_hrefs.txt
-# 3. Build the partitions, the coverage tiles and the stats.
-$PY tools/build_index.py $W/items $W/build $W/publish/earthview/index
+# 3. Build the partitions into an empty directory, then the coverage tiles and the stats.
+$PY tools/build_index.py $W/items $W/build $W/publish/earthview/index $W/stac-days/item_hrefs.txt
 $PY tools/build_coverage.py $W/publish $W/build
-$PY tools/compute_stats.py $W/publish $W/items
-# 4. Generate the catalog, then validate with the data.
+$PY tools/compute_stats.py $W/publish $W/items $W/stac-days
+# 4. Generate the catalog. The thumbnail renderer reads the first run's output, so that run
+#    leaves the thumbnail out. Render it (portolan-thumbnails skill), then generate again.
+$PY tools/make_catalog.py --without-thumbnail
+#    ... render catalog/earthview/thumbnail.png ...
 $PY tools/make_catalog.py
+# 5. Validate with the data.
 $PY tools/validate_with_data.py
 EARTHVIEW_QUERY_LOCAL=1 $PY tests/test_queries.py
 ```

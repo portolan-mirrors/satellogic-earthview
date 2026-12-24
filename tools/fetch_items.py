@@ -34,9 +34,12 @@ async def get(sess, h):
 async def shard(sess, i, chunk):
     path = f"{out}/shard-{i:05d}.ndjson.gz"
     if os.path.exists(path):
-        with gzip.open(path, "rt") as f:
-            have = [next(l["href"] for l in json.loads(line)["links"] if l["rel"] == "self")
-                    for line in f]
+        try:
+            with gzip.open(path, "rt") as f:
+                have = [next(l["href"] for l in json.loads(line)["links"] if l["rel"] == "self")
+                        for line in f]
+        except (OSError, EOFError, ValueError, KeyError, StopIteration):
+            have = None  # truncated, malformed, or an item without a self link
         if have == chunk:
             return 0
         print(f"shard {i}: on disk it does not match the href list; fetching again", flush=True)

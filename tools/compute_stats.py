@@ -7,8 +7,8 @@ file, and every number in it comes from a query over the built partitions.
     python3 tools/compute_stats.py <data_dir> <shard_dir> <stac_days_dir>
 
 `synced`, the `updated` time of the mirror, is when the newest item shard
-was fetched. <stac_days_dir> is what tools/list_items.py wrote: the day
-catalogs it read and the item hrefs they link. The coverage build must have
+was fetched. <stac_days_dir> is what tools/list_items.py wrote; its
+manifest.json gives the day catalogs it read and the items they link. The coverage build must have
 run first, because the catalog states its counts.
 """
 import hashlib
@@ -48,9 +48,6 @@ def rows(sql):
 
 
 s = {}
-days = Path(sys.argv[3])
-s["day_catalogs"] = len(list(days.glob("day-*.json")))
-s["linked_items"] = len((days / "item_hrefs.txt").read_text().split())
 newest = max(f.stat().st_mtime for f in Path(sys.argv[2]).glob("shard-*.ndjson.gz"))
 s["synced"] = datetime.fromtimestamp(int(newest), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 s["items"], s["regions"] = one('SELECT count(*), count(DISTINCT "grid:code") FROM t')
@@ -92,9 +89,9 @@ if bad:
     raise SystemExit(f"{bad} rows break the documented id or grid:code pattern")
 
 zones = {}
-days = Path(sys.argv[3])
-s["day_catalogs"] = len(list(days.glob("day-*.json")))
-s["linked_items"] = len((days / "item_hrefs.txt").read_text().split())
+# What tools/list_items.py measured during its traversal.
+manifest = json.loads((Path(sys.argv[3]) / "manifest.json").read_text())
+s["day_catalogs"], s["linked_items"] = manifest["day_catalogs"], manifest["items"]
 newest = max(f.stat().st_mtime for f in Path(sys.argv[2]).glob("shard-*.ndjson.gz"))
 s["synced"] = datetime.fromtimestamp(int(newest), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 for z, n, r, x0, y0, x1, y1, t0, t1, epsg in rows("""

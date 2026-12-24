@@ -15,13 +15,25 @@ if [ "${1:-}" = "--zone" ]; then
   done
   exit 0
 fi
-out=$1
-tmp=$(mktemp -d "${out%/}.tmp.XXXXXX")
+out=${1%/}
+# Only a directory this script made may be replaced: it holds the marker.
+if [ -e "$out" ] && [ ! -e "$out/.earthview-listing" ]; then
+  echo "$out exists and is not a listing from this script; refusing to replace it" >&2
+  exit 1
+fi
+tmp=$(mktemp -d "$out.tmp.XXXXXX")
+touch "$tmp/.earthview-listing"
 env -u AWS_PROFILE aws s3 ls --no-sign-request s3://satellogic-earthview/data/json/ \
   | awk '{print $2}' | tr -d / > "$tmp/zones.txt"
 [ -s "$tmp/zones.txt" ] || { echo "no zones listed" >&2; exit 1; }
 # 12 zones in parallel keeps the request rate modest. xargs exits non-zero
 # if any zone fails.
 xargs -P 12 -I{} "$0" --zone {} "$tmp" < "$tmp/zones.txt"
-rm -rf "$out"
-mv "$tmp" "$out"
+# Keep the previous listing until the new one is in place.
+if [ -e "$out" ]; then
+  mv "$out" "$out.old"
+  mv "$tmp" "$out"
+  rm -rf "$out.old"
+else
+  mv "$tmp" "$out"
+fi

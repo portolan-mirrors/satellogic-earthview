@@ -92,9 +92,10 @@ for doc in sorted(BASE.rglob("*.md")):
             errors.append(f"{where}: query failed: {exc}\n{sql.strip()[:300]}")
     for m in CLAIM.finditer(text):
         body = m.group(1)
-        # The SQL starts at the first SELECT or WITH, in any case, so a CTE
-        # keeps its WITH and a lowercase query is not skipped.
-        sel = re.search(r"\b(SELECT|WITH)\b", body, re.IGNORECASE)
+        # The SQL starts at the first line that begins with SELECT or WITH, in
+        # any case, so a CTE keeps its WITH, a lowercase query is not skipped,
+        # and a "with" in the claim's prose is not taken for SQL.
+        sel = re.search(r"^\s*(SELECT|WITH)\b", body, re.IGNORECASE | re.MULTILINE)
         if not sel:
             continue
         sql = localise(body[sel.start():])

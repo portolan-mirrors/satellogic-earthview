@@ -28,6 +28,7 @@ PROPS = [
     "view:off_nadir", "view:sun_azimuth", "view:sun_elevation", "license",
     "datetime", "providers", "proj:shape", "proj:transform",
 ]
+BUCKET = "https://satellogic-earthview.s3.us-west-2.amazonaws.com"
 BANDS = 'STRUCT("name" VARCHAR, common_name VARCHAR)[]'
 SCHEMA = {
     "id": "VARCHAR",
@@ -154,19 +155,30 @@ def main(shards: Path, work: Path, out: Path, hrefs: Path) -> None:
     """).fetchone()
     if missing or extra or n[0] != con.execute("SELECT count(*) FROM expected").fetchone()[0]:
         raise SystemExit(f"items differ from {hrefs}: {missing} missing, {extra} unexpected")
-    # Guard 3: every item has all four asset hrefs, each named after the item
-    # and under the item's zone. COALESCE turns a missing href into a failure.
-    bad = con.execute("""
-        SELECT count(*) FROM items
+    # Guard 3: the self href is the publisher's path for this item, built from
+    # its zone, location and UTC date, and the four asset hrefs are exactly the
+    # paths that layout gives. Literal comparison, no wildcards. COALESCE turns
+    # a missing href into a failure.
+    bad = con.execute(f"""
+        WITH x AS (
+            SELECT *, list_filter(links, lambda l: l.rel = 'self')[1].href AS self,
+                   '{BUCKET}/data/' AS b,
+                   'zone=' || zone || '/region=' || split_part("grid:code", '-', 2)
+                     || '/date=' || strftime(datetime, '%Y-%m-%d') || '/' || id AS p
+            FROM items
+        )
+        SELECT count(*) FROM x
         WHERE NOT COALESCE(
-               assets.analytic.href LIKE '%/data/tif/zone=' || zone || '/%/' || id || '_TOA.tif'
-           AND assets.visual.href LIKE '%/data/tif/zone=' || zone || '/%/' || id || '_VISUAL.tif'
-           AND assets.preview.href LIKE '%/data/png/zone=' || zone || '/%/' || id || '_preview.png'
-           AND assets.thumbnail.href LIKE '%/data/png/zone=' || zone || '/%/' || id || '_thumbnail.png',
+               self = b || 'json/' || p || '_metadata.json'
+           AND assets.analytic.href = b || 'tif/' || p || '_TOA.tif'
+           AND assets.visual.href = b || 'tif/' || p || '_VISUAL.tif'
+           AND assets.preview.href = b || 'png/' || p || '_preview.png'
+           AND assets.thumbnail.href = b || 'png/' || p || '_thumbnail.png',
            false)
     """).fetchone()[0]
     if bad:
-        raise SystemExit(f"{bad} rows with a missing asset href, or one that names another item or zone")
+        raise SystemExit(f"{bad} rows whose self or asset href is missing or differs from the "
+                         "publisher's layout for that item")
 
     counts = {}
     for (zone,) in con.execute("SELECT DISTINCT zone FROM items ORDER BY 1").fetchall():
