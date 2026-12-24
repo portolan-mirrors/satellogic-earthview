@@ -44,6 +44,7 @@
     "title": "EarthView tiles in UTM zone 25S",
     "description": "The index partition for UTM zone 25S: 2,538 tiles over 1,317 locations, captured 2022-09-19 to 2022-10-31. The COGs these rows link to are in EPSG:32725. The partition itself is in OGC:CRS84.",
     "datetime": null,
+    "updated": "2026-12-24T19:59:15Z",
     "start_datetime": "2022-09-19T16:39:12.760359Z",
     "end_datetime": "2022-10-31T16:37:30.842355Z",
     "table:row_count": 2538,

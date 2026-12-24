@@ -44,6 +44,7 @@
     "title": "EarthView tiles in UTM zone 52S",
     "description": "The index partition for UTM zone 52S: 2,428 tiles over 2,428 locations, captured 2022-07-06 to 2022-10-23. The COGs these rows link to are in EPSG:32752. The partition itself is in OGC:CRS84.",
     "datetime": null,
+    "updated": "2026-12-24T19:59:15Z",
     "start_datetime": "2022-07-06T01:21:45.235676Z",
     "end_datetime": "2022-10-23T05:44:47.553776Z",
     "table:row_count": 2428,

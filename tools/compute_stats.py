@@ -87,6 +87,11 @@ bad = one(r"""
 if bad:
     raise SystemExit(f"{bad} rows break the documented id or grid:code pattern")
 
+# Each zone's `updated` is when its partition last changed: kept from the
+# previous stats when the file is byte-identical, else this build's time.
+previous = {}
+if (ROOT / "tools" / "stats.json").exists():
+    previous = json.loads((ROOT / "tools" / "stats.json").read_text()).get("zones", {})
 zones = {}
 # What tools/list_items.py measured during its traversal.
 manifest = json.loads((Path(sys.argv[2]) / "manifest.json").read_text())
@@ -104,6 +109,9 @@ for z, n, r, x0, y0, x1, y1, t0, t1, epsg in rows("""
         "start": t0.isoformat(), "end": t1.isoformat(), "epsg": sorted(epsg),
         "file_size": f.stat().st_size, "file_checksum": multihash(f), "row_groups": rg,
     }
+    old = previous.get(z, {})
+    same = old.get("file_checksum") == zones[z]["file_checksum"]
+    zones[z]["updated"] = old.get("updated", s["synced"]) if same else s["synced"]
 s["zones"] = zones
 s["index_bytes"] = sum(z["file_size"] for z in zones.values())
 

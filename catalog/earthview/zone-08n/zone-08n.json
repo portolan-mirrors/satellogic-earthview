@@ -44,6 +44,7 @@
     "title": "EarthView tiles in UTM zone 8N",
     "description": "The index partition for UTM zone 8N: 1,407 tiles over 1,407 locations, captured 2022-08-31 to 2022-08-31. The COGs these rows link to are in EPSG:32608. The partition itself is in OGC:CRS84.",
     "datetime": null,
+    "updated": "2026-12-24T19:59:15Z",
     "start_datetime": "2022-08-31T20:35:46.377064Z",
     "end_datetime": "2022-08-31T20:35:46.377064Z",
     "table:row_count": 1407,

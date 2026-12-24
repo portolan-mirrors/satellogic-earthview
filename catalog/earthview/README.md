@@ -266,9 +266,6 @@ the same row count, but it is not from the publisher and its build is not docume
 this catalog builds its own from the publisher's item JSON. The scripts are in the
 [source repository](https://github.com/portolan-mirrors/satellogic-earthview).
 
-This catalog hosts no imagery. Every COG and PNG link points at the publisher's bucket on
-AWS.
-
 ## How this catalog stays current
 
 A [weekly job](https://github.com/portolan-mirrors/satellogic-earthview/blob/main/.github/workflows/sync.yml) reads the publisher's root,

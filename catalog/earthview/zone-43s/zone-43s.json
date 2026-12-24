@@ -44,6 +44,7 @@
     "title": "EarthView tiles in UTM zone 43S",
     "description": "The index partition for UTM zone 43S: 1,126 tiles over 1,126 locations, captured 2022-07-10 to 2022-07-10. The COGs these rows link to are in EPSG:32743. The partition itself is in OGC:CRS84.",
     "datetime": null,
+    "updated": "2026-12-24T19:59:15Z",
     "start_datetime": "2022-07-10T09:18:45.285366Z",
     "end_datetime": "2022-07-10T09:18:45.285366Z",
     "table:row_count": 1126,

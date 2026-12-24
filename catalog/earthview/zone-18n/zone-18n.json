@@ -44,6 +44,7 @@
     "title": "EarthView tiles in UTM zone 18N",
     "description": "The index partition for UTM zone 18N: 22,511 tiles over 20,436 locations, captured 2022-07-05 to 2022-12-25. The COGs these rows link to are in EPSG:32618. The partition itself is in OGC:CRS84.",
     "datetime": null,
+    "updated": "2026-12-24T19:59:15Z",
     "start_datetime": "2022-07-05T19:29:47.872488Z",
     "end_datetime": "2022-12-25T19:41:58.689436Z",
     "table:row_count": 22511,

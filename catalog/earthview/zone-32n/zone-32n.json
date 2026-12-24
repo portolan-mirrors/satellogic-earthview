@@ -44,6 +44,7 @@
     "title": "EarthView tiles in UTM zone 32N",
     "description": "The index partition for UTM zone 32N: 51,963 tiles over 26,318 locations, captured 2022-07-03 to 2022-12-30. The COGs these rows link to are in EPSG:32632. The partition itself is in OGC:CRS84.",
     "datetime": null,
+    "updated": "2026-12-24T19:59:15Z",
     "start_datetime": "2022-07-03T10:06:26.443574Z",
     "end_datetime": "2022-12-30T10:12:44.423450Z",
     "table:row_count": 51963,

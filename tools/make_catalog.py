@@ -335,6 +335,9 @@ def make_items() -> list[dict]:
                     f"{d['end'][:10]}. The COGs these rows link to are in {epsg}. The "
                     "partition itself is in OGC:CRS84."),
                 "datetime": None,
+                # When this zone's partition last changed; a sync reuses
+                # unchanged partitions, so it can be older than the collection's.
+                "updated": d["updated"],
                 "start_datetime": iso(d["start"]),
                 "end_datetime": iso(d["end"]),
                 "table:row_count": d["items"],
@@ -695,9 +698,6 @@ A third-party STAC-GeoParquet index of the same items exists at
 the same row count, but it is not from the publisher and its build is not documented, so
 this catalog builds its own from the publisher's item JSON. The scripts are in the
 [source repository]({REPO}).
-
-This catalog hosts no imagery. Every COG and PNG link points at the publisher's bucket on
-AWS.
 
 ## How this catalog stays current
 
