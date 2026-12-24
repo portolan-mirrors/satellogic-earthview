@@ -30,10 +30,17 @@ env -u AWS_PROFILE aws s3 ls --no-sign-request s3://satellogic-earthview/data/js
 # if any zone fails.
 xargs -P 12 -I{} "$0" --zone {} "$tmp" < "$tmp/zones.txt"
 # Keep the previous listing until the new one is in place.
+# The backup path is new and unique to this run, so nothing else is moved
+# into it or deleted with it. A failed install puts the old listing back.
 if [ -e "$out" ]; then
-  mv "$out" "$out.old"
-  mv "$tmp" "$out"
-  rm -rf "$out.old"
+  old=$(mktemp -d "$out.old.XXXXXX")
+  mv "$out" "$old/listing"
+  if mv "$tmp" "$out"; then
+    rm -rf "$old"
+  else
+    mv "$old/listing" "$out" && rmdir "$old"
+    exit 1
+  fi
 else
   mv "$tmp" "$out"
 fi

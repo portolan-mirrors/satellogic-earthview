@@ -9,7 +9,7 @@ Any other shard is fetched again, so a run with a limit, or a run over a
 changed list, cannot leave a stale shard behind. CONC sets the number of
 concurrent connections (default 32).
 """
-import asyncio, gzip, json, os, sys, time
+import asyncio, gzip, json, os, sys, time, zlib
 import aiohttp
 CONC = int(os.environ.get("CONC", "32"))
 SHARD = 50000
@@ -38,7 +38,7 @@ async def shard(sess, i, chunk):
             with gzip.open(path, "rt") as f:
                 have = [next(l["href"] for l in json.loads(line)["links"] if l["rel"] == "self")
                         for line in f]
-        except (OSError, EOFError, ValueError, KeyError, StopIteration):
+        except (OSError, EOFError, ValueError, KeyError, TypeError, StopIteration, zlib.error):
             have = None  # truncated, malformed, or an item without a self link
         if have == chunk:
             return 0
@@ -47,10 +47,15 @@ async def shard(sess, i, chunk):
     async def one(h):
         async with sem: return await get(sess, h)
     texts = await asyncio.gather(*(one(h) for h in chunk))
+    docs = [json.loads(t) for t in texts]
+    for h, d in zip(chunk, docs):
+        selfs = [l.get("href") for l in d.get("links") or [] if isinstance(l, dict) and l.get("rel") == "self"]
+        if selfs != [h]:
+            raise SystemExit(f"{h}: the item's self link is {selfs}; the cached shard is left as it was")
     tmp = path + ".tmp"
     with gzip.open(tmp, "wt") as f:
-        for t in texts:
-            f.write(json.dumps(json.loads(t), separators=(",", ":")) + "\n")
+        for d in docs:
+            f.write(json.dumps(d, separators=(",", ":")) + "\n")
     os.rename(tmp, path)
     return len(chunk)
 
