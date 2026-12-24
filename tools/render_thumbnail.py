@@ -62,8 +62,20 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
     elif width / height > target:
         pad = (min(width / target, height * max_context) - height) / 2
         y0, y1 = y0 - pad, y1 + pad
+    # As frame.py does: shift a frame that crosses the world edge back
+    # inside, keeping its shape; only one wider than the world is clamped.
     half = math.pi * R
-    x0, x1 = max(x0, -half), min(x1, half)
+    for lo, hi, axis in ((x0, x1, "x"), (y0, y1, "y")):
+        if hi - lo > 2 * half:
+            lo, hi = -half, half
+        elif hi > half:
+            lo, hi = lo - (hi - half), half
+        elif lo < -half:
+            lo, hi = -half, hi - lo - half
+        if axis == "x":
+            x0, x1 = lo, hi
+        else:
+            y0, y1 = lo, hi
     return inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1)
 
 
