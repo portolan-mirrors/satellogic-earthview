@@ -114,11 +114,15 @@ cov = data / "work-coverage-stats.json"
 if not (pm.exists() and cov.exists()):
     raise SystemExit("run tools/build_coverage.py first: coverage.pmtiles or its stats is missing")
 cov_stats = json.loads(cov.read_text())
-built_from = {"tiles": cov_stats.pop("tiles", None), "index_sizes": cov_stats.pop("index_sizes", None)}
+built_from = {"tiles": cov_stats.pop("tiles", None),
+              "index_checksums": cov_stats.pop("index_checksums", None)}
 if built_from != {"tiles": s["items"],
-                  "index_sizes": {z: d["file_size"] for z, d in zones.items()}}:
+                  "index_checksums": {z: d["file_checksum"] for z, d in zones.items()}}:
     raise SystemExit("coverage.pmtiles was built from a different index; run tools/build_coverage.py again")
-s["pmtiles"] = {"file_size": pm.stat().st_size, "file_checksum": multihash(pm), **cov_stats}
+pm_checksum = multihash(pm)
+if cov_stats.pop("pmtiles_checksum", None) != pm_checksum:
+    raise SystemExit("coverage.pmtiles is not the archive its stats describe; run tools/build_coverage.py again")
+s["pmtiles"] = {"file_size": pm.stat().st_size, "file_checksum": pm_checksum, **cov_stats}
 if set(s["pmtiles"]) != {"file_size", "file_checksum", "locations", "cells"}:
     raise SystemExit(f"unexpected coverage stats: {sorted(s['pmtiles'])}")
 if s["pmtiles"]["locations"] != s["regions"]:

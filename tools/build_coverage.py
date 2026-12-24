@@ -20,6 +20,7 @@ Every value is an aggregate of index columns. Nothing comes from the pixels.
 
     python3 tools/build_coverage.py <data_dir> <work_dir>
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -34,6 +35,14 @@ MEM = os.environ.get("EARTHVIEW_DUCKDB_MEMORY", "40GB")
 data, work = Path(sys.argv[1]), Path(sys.argv[2])
 work.mkdir(parents=True, exist_ok=True)
 glob = f"{data}/earthview/index/zone=*/items.parquet"
+
+
+def multihash(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return "1220" + h.hexdigest()
 out = data / "earthview" / "coverage.pmtiles"
 TILE_KM2 = 0.384 * 0.384  # one 384 x 384 px tile at 1 m GSD
 CELLS = [(1.0, 0, 3), (0.1, 4, 9)]
@@ -68,8 +77,8 @@ con.execute("""
 # coverage archive left over from an older index.
 stats = {"locations": con.execute("SELECT count(*) FROM locations").fetchone()[0], "cells": {},
          "tiles": con.execute("SELECT count(*) FROM tiles").fetchone()[0],
-         "index_sizes": {f.parent.name.split("=")[1]: f.stat().st_size
-                         for f in sorted((data / "earthview" / "index").glob("zone=*/items.parquet"))}}
+         "index_checksums": {f.parent.name.split("=")[1]: multihash(f)
+                             for f in sorted((data / "earthview" / "index").glob("zone=*/items.parquet"))}}
 
 
 def write(path: Path, sql: str, layer: str, zmin: int, zmax: int) -> int:
@@ -133,6 +142,7 @@ subprocess.run([
     "-A", "Imagery: Satellogic, CC BY 4.0",
     *map(str, files),
 ], check=True)
+stats["pmtiles_checksum"] = multihash(out)
 (data / "work-coverage-stats.json").write_text(json.dumps(stats))
 for f in files:
     f.unlink()
