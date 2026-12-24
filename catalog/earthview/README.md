@@ -249,9 +249,9 @@ The publisher's [static STAC catalog](https://satellogic-earthview.s3.us-west-2.
 catalog links its item JSON files. For the build now published, `tools/list_items.py` read
 all 183 day catalogs on 2026-12-24 (the collection's `updated` time), and
 they link 7,095,985 items, the rows of this index. The first build fetched every
-item JSON with `tools/fetch_items.py`. Each later sync fetches again only the items of the
-zones whose item list changed, and reuses the other zones' partitions unchanged; the
-weekly-sync section below says how. `tools/build_index.py` converted the items to STAC-GeoParquet with no change
+item JSON with `tools/fetch_items.py`. By default a later sync fetches again only the items
+of the zones whose item list changed, and reuses the other zones' partitions unchanged. A
+maintainer can force a rebuild of named zones; the weekly-sync section below says how. `tools/build_index.py` converted the items to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
 partitions do not add up to the item count. For the first build, on 2026-12-24, a full
