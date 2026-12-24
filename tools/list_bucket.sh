@@ -1,9 +1,13 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # List the publisher's bucket, one UTM zone at a time, anonymously.
 #   tools/list_bucket.sh <listing_dir>
 # Writes <listing_dir>/<json|png|tif>-zone=<Z>.tsv.gz with "size<TAB>key" rows.
 # tools/check_listing.py compares the result with the publisher's STAC.
-set -eu
+#
+# A run lists into a fresh temporary directory and replaces <listing_dir>
+# only when every listing succeeded, so a failed run never leaves a partial
+# or stale listing behind.
+set -euo pipefail
 if [ "${1:-}" = "--zone" ]; then
   for k in json png tif; do
     env -u AWS_PROFILE aws s3 ls --no-sign-request --recursive \
@@ -12,8 +16,12 @@ if [ "${1:-}" = "--zone" ]; then
   exit 0
 fi
 out=$1
-mkdir -p "$out"
+tmp=$(mktemp -d "${out%/}.tmp.XXXXXX")
 env -u AWS_PROFILE aws s3 ls --no-sign-request s3://satellogic-earthview/data/json/ \
-  | awk '{print $2}' | tr -d / > "$out/zones.txt"
-# 12 zones in parallel keeps the request rate modest.
-xargs -P 12 -I{} "$0" --zone {} "$out" < "$out/zones.txt"
+  | awk '{print $2}' | tr -d / > "$tmp/zones.txt"
+[ -s "$tmp/zones.txt" ] || { echo "no zones listed" >&2; exit 1; }
+# 12 zones in parallel keeps the request rate modest. xargs exits non-zero
+# if any zone fails.
+xargs -P 12 -I{} "$0" --zone {} "$tmp" < "$tmp/zones.txt"
+rm -rf "$out"
+mv "$tmp" "$out"

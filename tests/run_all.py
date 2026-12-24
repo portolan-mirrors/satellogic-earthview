@@ -19,6 +19,7 @@ TESTS = [
     "test_stac_valid.py",
     "test_conformance.py",
     "test_queries.py",
+    "test_build_index.py",
 ]
 
 failed = []

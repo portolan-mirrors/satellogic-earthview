@@ -7,12 +7,17 @@ written by hand and are not touched here.
 
 Run it twice: the second run must change nothing.
 
-    python3 tools/make_catalog.py
+    python3 tools/make_catalog.py [--without-thumbnail]
+
+catalog/earthview/thumbnail.png must exist, because the collection lists it.
+`--without-thumbnail` leaves the asset out, for the first run, whose output
+the thumbnail renderer reads.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -205,9 +210,9 @@ STYLES = {
         ["step", ["get", "coverage_pct"], "#c6dbef", 0.1, "#6baed6", 1, "#2171b5",
          5, "#08519c", 20, "#08306b"],
         ["step", ["get", "captures"], "#fdd49e", 2, "#fc8d59", 3, "#d7301f", 5, "#7f0000"],
-    ), "Cells below zoom 10 are coloured by the percentage of the cell's area that EarthView "
-       "locations cover. From zoom 10 each 384 m location is coloured by how many times it "
-       "was captured."),
+    ), "Below zoom 10, cells are coloured by `coverage_pct`, an estimate of the percentage "
+       "of the cell's area that EarthView locations cover. From zoom 10, each 384 m location "
+       "is coloured by how many times it was captured."),
     "acquisition-month": ("Month of acquisition", style(
         "Month of acquisition", month_match("top_month"), month_match("first_month"),
     ), "Cells show the month with the most tiles. Locations show the month of their first "
@@ -331,12 +336,17 @@ def make_collection(item_links: list[dict]) -> dict:
     for key, (_, body, _) in STYLES.items():
         write_json(CATALOG / COLL / "styles" / f"{key}.json", body)
     thumb = CATALOG / COLL / "thumbnail.png"
-    assets = {
-        "thumbnail": {"href": "./thumbnail.png", "type": "image/png", "roles": ["thumbnail"],
-                      "title": "Where EarthView tiles exist",
-                      "description": "The default style, imaged share of the area, over a "
-                                     "basemap at the full extent of the collection.",
-                      **(file_info(thumb) if thumb.exists() else {})},
+    assets = {}
+    if "--without-thumbnail" not in sys.argv:
+        if not thumb.exists():
+            raise SystemExit(f"{thumb} is missing: render it, or pass --without-thumbnail")
+        assets["thumbnail"] = {
+            "href": "./thumbnail.png", "type": "image/png", "roles": ["thumbnail"],
+            "title": "Where EarthView tiles exist",
+            "description": "The default style, the estimated imaged share of each cell, "
+                           "over a basemap at the full extent of the collection.",
+            **file_info(thumb)}
+    assets.update({
         "coverage": {"href": "./coverage.pmtiles", "type": "application/vnd.pmtiles",
                      "roles": ["visual"],
                      "title": "Coverage tiles (PMTiles, built from the index)",
@@ -344,7 +354,7 @@ def make_collection(item_links: list[dict]) -> dict:
                                     "grid for zooms 0 to 9, and `locations`, one polygon "
                                     "per 384 m location for zooms 10 to 13.",
                      "file:size": pm["file_size"], "file:checksum": pm["file_checksum"]},
-    }
+    })
     for key, (title, _, desc) in STYLES.items():
         assets[f"style-{key}"] = {
             "href": f"./styles/{key}.json", "type": STYLE_TYPE,
@@ -617,8 +627,10 @@ collection.
 [`tools/build_coverage.py`]({REPO}/blob/main/tools/build_coverage.py). `cells` covers zooms
 0 to 9: 1-degree cells to zoom 3 ({n(S['pmtiles']['cells']['1.0'])} cells), then 0.1-degree
 cells ({n(S['pmtiles']['cells']['0.1'])} cells). Each cell has `tiles`, `locations`,
-`coverage_pct` (the share of the cell's area covered by locations, from 384 by 384 m per
-location), `top_month` and `median_off_nadir`. `locations` covers zooms 10 to 13, with one
+`coverage_pct`, `top_month` and `median_off_nadir`. `coverage_pct` is an estimate: each
+location counts 384 by 384 m in the cell that holds its centre. A location across a cell
+edge counts wholly on one side, and overlapping locations count twice, so a cell can pass
+100. `locations` covers zooms 10 to 13, with one
 polygon per location ({n(S['pmtiles']['locations'])}) and its `captures`, `first_date`,
 `last_date`, `first_month` and `best_off_nadir`. Three styles read these: imaged share and
 revisits (the default), month of acquisition, and off-nadir angle.
@@ -626,9 +638,9 @@ revisits (the default), month of acquisition, and off-nadir angle.
 ## Provenance
 
 The publisher's [static STAC catalog]({UP_STAC}) has one catalog per day, and each day
-catalog links its item JSON files. On {SYNCED[:10]}, `tools/fetch_items.py` read all
-{S['acquisition_days']} day catalogs and fetched every item JSON they link,
-{n(N_ITEMS)} in all. `tools/build_index.py` converted them to STAC-GeoParquet with no change
+catalog links its item JSON files. `tools/list_items.py` read all
+{S['day_catalogs']} day catalogs, which link {n(S['linked_items'])} items, and
+`tools/fetch_items.py` fetched every one of them, finishing on {SYNCED[:10]}. `tools/build_index.py` converted them to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
 partitions do not add up to the item count. A listing of the publisher's bucket

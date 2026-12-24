@@ -4,9 +4,14 @@
 Two layers, so the map shows where EarthView has imagery at every zoom:
 
 - `cells`: an aggregate grid. 1-degree cells for zooms 0-3, 0.1-degree cells
-  for zooms 4-9. Each cell carries the tile and location counts in it, the
-  share of its area that EarthView locations cover, the month with the most
-  tiles, and the median off-nadir angle of its tiles.
+  for zooms 4-9. Each cell carries the tile and location counts in it, an
+  estimate of the share of its area that EarthView locations cover, the month
+  with the most tiles, and the median off-nadir angle of its tiles.
+
+`coverage_pct` is an estimate: each distinct location counts 384 x 384 m in
+the cell that holds its centre. A location across a cell edge counts wholly
+on one side, and overlapping locations count twice, so a cell can exceed
+100. It is a density, not a measured union of footprints.
 - `locations`: one polygon per distinct 384 m location (`grid:code`), from
   zoom 10, with its capture count, first and last capture dates, and the
   lowest off-nadir angle among its captures.
@@ -31,7 +36,8 @@ CELLS = [(1.0, 0, 3), (0.1, 4, 9)]
 LOC_MIN, LOC_MAX = 10, 13
 
 con = duckdb.connect()
-con.execute("SET threads=16; SET memory_limit='40GB'; INSTALL spatial; LOAD spatial")
+con.execute("SET threads=16; SET memory_limit='40GB'; SET TimeZone = 'UTC'")
+con.execute("INSTALL spatial; LOAD spatial")
 con.execute(f"""
     CREATE TABLE tiles AS
     SELECT "grid:code" AS grid_code, geometry, datetime,

@@ -4,10 +4,12 @@
 Every number the generated READMEs and STAC metadata state comes from this
 file, and every number in it comes from a query over the built partitions.
 
-    python3 tools/compute_stats.py <data_dir> <shard_dir>
+    python3 tools/compute_stats.py <data_dir> <shard_dir> <stac_days_dir>
 
 `synced`, the `updated` time of the mirror, is when the newest item shard
-was fetched.
+was fetched. <stac_days_dir> is what tools/list_items.py wrote: the day
+catalogs it read and the item hrefs they link. The coverage build must have
+run first, because the catalog states its counts.
 """
 import hashlib
 import json
@@ -33,7 +35,7 @@ def multihash(path: Path) -> str:
 
 
 con = duckdb.connect()
-con.execute("SET threads=16; SET memory_limit='32GB'")
+con.execute("SET threads=16; SET memory_limit='32GB'; SET TimeZone = 'UTC'")
 con.execute(f"CREATE VIEW t AS SELECT * FROM read_parquet('{glob}', hive_partitioning=true)")
 
 
@@ -46,6 +48,9 @@ def rows(sql):
 
 
 s = {}
+days = Path(sys.argv[3])
+s["day_catalogs"] = len(list(days.glob("day-*.json")))
+s["linked_items"] = len((days / "item_hrefs.txt").read_text().split())
 newest = max(f.stat().st_mtime for f in Path(sys.argv[2]).glob("shard-*.ndjson.gz"))
 s["synced"] = datetime.fromtimestamp(int(newest), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 s["items"], s["regions"] = one('SELECT count(*), count(DISTINCT "grid:code") FROM t')
@@ -87,6 +92,9 @@ if bad:
     raise SystemExit(f"{bad} rows break the documented id or grid:code pattern")
 
 zones = {}
+days = Path(sys.argv[3])
+s["day_catalogs"] = len(list(days.glob("day-*.json")))
+s["linked_items"] = len((days / "item_hrefs.txt").read_text().split())
 newest = max(f.stat().st_mtime for f in Path(sys.argv[2]).glob("shard-*.ndjson.gz"))
 s["synced"] = datetime.fromtimestamp(int(newest), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 for z, n, r, x0, y0, x1, y1, t0, t1, epsg in rows("""
@@ -104,12 +112,18 @@ for z, n, r, x0, y0, x1, y1, t0, t1, epsg in rows("""
 s["zones"] = zones
 s["index_bytes"] = sum(z["file_size"] for z in zones.values())
 
+if s["linked_items"] != s["items"]:
+    raise SystemExit(f"the day catalogs link {s['linked_items']} items; the index holds {s['items']}")
 pm = data / "earthview" / "coverage.pmtiles"
-if pm.exists():
-    s["pmtiles"] = {"file_size": pm.stat().st_size, "file_checksum": multihash(pm)}
-    cov = data / "work-coverage-stats.json"
-    if cov.exists():
-        s["pmtiles"].update(json.loads(cov.read_text()))
+cov = data / "work-coverage-stats.json"
+if not (pm.exists() and cov.exists()):
+    raise SystemExit("run tools/build_coverage.py first: coverage.pmtiles or its stats is missing")
+s["pmtiles"] = {"file_size": pm.stat().st_size, "file_checksum": multihash(pm),
+                **json.loads(cov.read_text())}
+if set(s["pmtiles"]) != {"file_size", "file_checksum", "locations", "cells"}:
+    raise SystemExit(f"unexpected coverage stats: {sorted(s['pmtiles'])}")
+if s["pmtiles"]["locations"] != s["regions"]:
+    raise SystemExit("the coverage locations layer does not hold one polygon per location")
 
 out = ROOT / "tools" / "stats.json"
 out.write_text(json.dumps(s, indent=1, sort_keys=True, default=str) + "\n")

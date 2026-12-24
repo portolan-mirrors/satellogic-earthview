@@ -45,6 +45,7 @@ python3 tests/run_all.py
 | `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
 | `test_conformance.py` | Portolan conformance, via `rashid` |
 | `test_queries.py` | Every SQL recipe in `catalog/**/*.md` returns rows, and every claim check returns none |
+| `test_build_index.py` | `tools/build_index.py` keeps values, partitions every item, and rejects bad input, on a fixture |
 
 CI sets `CI_LIGHT=1`, which skips data hrefs and the query check. The weekly `docs-check`
 workflow runs the query check against the published bucket.
