@@ -22,7 +22,7 @@ them in place and hosts only the index, the coverage map and the documentation.
 A weekly job checks the publisher's STAC for new or changed day catalogs and rebuilds only
 the UTM zones whose items changed. The [collection README](earthview/README.md#how-this-catalog-stays-current)
 describes it. Each collection's `updated` time is when the publisher's STAC was read for
-the build now published. A sync that finds no change in any zone leaves it as it was.
+the build now published. A sync that publishes nothing leaves it as it was.
 
 ## Where the data comes from
 

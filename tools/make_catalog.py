@@ -676,15 +676,18 @@ revisits (the default), month of acquisition, and off-nadir angle.
 ## Provenance
 
 The publisher's [static STAC catalog]({UP_STAC}) has one catalog per day, and each day
-catalog links its item JSON files. `tools/list_items.py` read all
-{S['day_catalogs']} day catalogs, which link {n(S['linked_items'])} items, and
-`tools/fetch_items.py` fetched every one of them. The STAC was last read on
-{SYNCED[:10]} for the build now published, the collection's `updated` time. `tools/build_index.py` converted them to STAC-GeoParquet with no change
+catalog links its item JSON files. For the build now published, `tools/list_items.py` read
+all {S['day_catalogs']} day catalogs on {SYNCED[:10]} (the collection's `updated` time), and
+they link {n(S['linked_items'])} items, the rows of this index. The first build fetched every
+item JSON with `tools/fetch_items.py`. Each later sync fetches again only the items of the
+zones whose item list changed, and reuses the other zones' partitions unchanged; the
+weekly-sync section below says how. `tools/build_index.py` converted the items to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
-partitions do not add up to the item count. A listing of the publisher's bucket
-(`tools/list_bucket.sh`, compared by `tools/check_listing.py`) holds exactly these item JSON
-files, and the two COGs and two PNGs of each.
+partitions do not add up to the item count. For the first build, on 2026-12-24, a full
+listing of the publisher's bucket (`tools/list_bucket.sh`, compared by
+`tools/check_listing.py`) held exactly the 7,095,985 item JSON files the STAC linked, and the
+two COGs and two PNGs of each. The weekly sync does not list the bucket again.
 
 A third-party STAC-GeoParquet index of the same items exists at
 `s3://satellogic-earthview-stac-geoparquet/` ([described here]({THIRD_PARTY})). It has
@@ -743,7 +746,7 @@ them in place and hosts only the index, the coverage map and the documentation.
 A weekly job checks the publisher's STAC for new or changed day catalogs and rebuilds only
 the UTM zones whose items changed. The [collection README]({COLL}/README.md#how-this-catalog-stays-current)
 describes it. Each collection's `updated` time is when the publisher's STAC was read for
-the build now published. A sync that finds no change in any zone leaves it as it was.
+the build now published. A sync that publishes nothing leaves it as it was.
 
 ## Where the data comes from
 

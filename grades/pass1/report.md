@@ -25,4 +25,4 @@ A requirements: all met (registry waived for a submission). A+: not awarded (PTL
 
 ## Not checked
 
-The PMTiles archive is not in the local tree (checked at the published URL: 200, CORS `*`). `legend_checks` for `top_month` read the parquet, which lacks that PMTiles-only column; every labelled month holds tiles in `tools/stats.json`. See `facts.json` for the rest.
+The PMTiles archive is not in the local tree (checked at the published URL: 200, CORS `*`). `legend_checks` for `top_month` read the parquet, which lacks that PMTiles-only column; every labelled month holds tiles in `tools/stats.json`. `report.json` has the evidence for each finding. The collected `facts.json` is a working file and is not kept in git.
