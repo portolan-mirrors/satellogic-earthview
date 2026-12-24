@@ -45,8 +45,10 @@ archive, so a weekly check is enough to catch a new release within days.
 2. **Diff.** When a day catalog is new or changed, `tools/list_items.py` reads them all
    and records per UTM zone the item count and a SHA-256 of the sorted item hrefs. Only the
    zones whose hash moved are rebuilt. A zone that disappears stops the run, because the
-   uploaders never delete. Delete its `earthview/index/zone=<Z>/` prefix by hand, then rerun
-   with `--accept-removed-zones <Z>`.
+   uploaders never delete. Delete its `earthview/index/zone=<Z>/` and
+   `earthview/zone-<z>/` prefixes from the bucket by hand, edit any recipe in
+   `catalog/**/AGENTS.md` that queries it, then rerun with `--accept-removed-zones <Z>`.
+   The regenerated catalog drops the zone's item.
 3. **Rebuild.** It fetches the item JSON of the changed zones only, builds their
    partitions, and downloads the other published partitions, each checked against the
    checksum in `tools/stats.json`. It then regenerates the coverage PMTiles, the stats, the
@@ -61,9 +63,11 @@ archive, so a weekly check is enough to catch a new release within days.
    documented queries against the bucket.
 
 A run that fails before the upload publishes nothing. One that fails during the upload or
-the commit can leave the bucket ahead of git: the next sync then finds a partition whose
-checksum does not match `tools/stats.json` and stops. To recover, rerun the workflow with
-`force_zones` naming the zones that run rebuilt (its log lists them).
+the commit can leave the bucket ahead of git, and nothing may notice: the next probe is
+quiet if the ETags have not moved, and a checksum mismatch is caught only when a later run
+downloads that partition for reuse. Recover from the failed run's log straight away: rerun
+the workflow with `force_zones` naming the zones it rebuilt (and `accept_removed_zones`, if
+it had them).
 
 A failed run opens or comments on one issue labelled `sync-failure`. The dispatch form
 takes `force_zones` (rebuild named zones even if unchanged) and `dry_run` (report the

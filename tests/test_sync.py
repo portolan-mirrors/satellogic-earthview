@@ -85,6 +85,10 @@ class Env:
                 f = work / "sync-index" / f"zone={z}" / "items.parquet"
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_bytes(b"rebuilt " + z.encode())
+        elif name == "compute_stats.py":
+            # As the real script does: new stats before the gates run.
+            st = json.loads(self.stats_path.read_text())
+            self.stats_path.write_text(json.dumps({**st, "day_catalogs": 99}))
         elif name == "build_coverage.py":
             f = self.data / "earthview" / "coverage.pmtiles"
             f.parent.mkdir(parents=True, exist_ok=True)
@@ -134,8 +138,8 @@ def main() -> int:
         check(all("zone=11N" in h for h in e.fetched) and len(e.fetched) == 3,
               f"one zone fetched {e.fetched}")
         check(e.downloads == ["43S"], f"one zone downloaded {e.downloads}")
-        staged = sorted(p.relative_to(e.data.parent / "changed").as_posix()
-                        for p in (e.data.parent / "changed").rglob("*") if p.is_file())
+        cdir = Path(out["changed_dir"])
+        staged = sorted(p.relative_to(cdir).as_posix() for p in cdir.rglob("*") if p.is_file())
         check(staged == ["earthview/coverage.pmtiles", "earthview/index/zone=11N/items.parquet"],
               f"one zone staged {staged}")
         check(json.loads(e.state_path.read_text())["zones"] == new, "one zone state not written")
@@ -155,6 +159,8 @@ def main() -> int:
         except subprocess.CalledProcessError:
             pass
         check(e.state_path.read_text() == before, "failed gate wrote the state")
+        check(json.loads(e.stats_path.read_text())["day_catalogs"] == 1,
+              "failed gate kept the new stats")
 
         # ETags moved but no zone and no day count did: state only.
         (tmp / "etag").mkdir()
@@ -187,6 +193,11 @@ def main() -> int:
         code, out = e.go("--force-zones", "11n, 43S")
         check(out.get("zones") == "11N,43S", f"forced zones: {out}")
         expect_exit("unknown zone", lambda: e.go("--force-zones", "12N"), "does not hold")
+        # A zone new upstream, absent from the recorded state, can be forced.
+        (tmp / "newzone").mkdir()
+        e = Env(tmp / "newzone", zones, {**zones, "12N": zone_entry("12N", 1)})
+        code, out = e.go("--force-zones", "12N")
+        check(out.get("zones") == "12N", f"new forced zone: {out}")
         expect_exit("malformed zone", lambda: e.go("--force-zones", "11X"), "not a UTM zone")
 
     if failures:

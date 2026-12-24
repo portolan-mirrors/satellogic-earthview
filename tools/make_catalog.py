@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -280,6 +281,12 @@ def zone_name(z: str) -> str:
 
 
 def make_items() -> list[dict]:
+    # A zone the publisher dropped (tools/sync.py --accept-removed-zones)
+    # loses its generated item here too, so no item points at a deleted file.
+    for d in sorted((CATALOG / COLL).glob("zone-*")):
+        if d.is_dir() and d.name not in {zone_id(z) for z in ZONES}:
+            shutil.rmtree(d)
+            print(f"removed {d.relative_to(CATALOG)}: its zone is no longer in the index")
     links = []
     for z, d in sorted(ZONES.items()):
         iid = zone_id(z)
@@ -728,6 +735,11 @@ STATS_TITLE = "Satellogic EarthView 1 m tile index, July to December 2022"
 
 
 def main() -> None:
+    if "11N" not in ZONES:
+        # The README's small-area example and recipes in the hand-written
+        # guides query 11N. Pick a new zone and area for them first.
+        raise SystemExit("zone 11N is gone from the index: rewrite the README example in "
+                         "coll_readme() and the catalog/**/AGENTS.md recipes that use it")
     item_links = make_items()
     coll = make_collection(item_links)
     make_root(coll)

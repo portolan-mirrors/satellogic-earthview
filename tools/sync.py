@@ -25,8 +25,8 @@ the first that finds nothing to do.
    thumbnail (when a chiitiler server answers on --port; otherwise the
    previous thumbnail stays). Run the catalog gates and the documented
    queries against the rebuilt data.
-5. Hard-link the rebuilt partitions and the coverage tiles into
-   <work>/changed, for an upload with --force, and write tools/upstream.json.
+5. Hard-link the rebuilt partitions and the coverage tiles into a new
+   <work>/changed-XXXX directory, for an upload with --force, and write tools/upstream.json.
    Publishing and committing are separate steps in .github/workflows/sync.yml,
    so a failed gate publishes nothing. A failure during or after the upload
    can leave the bucket ahead of git; see "How this mirror stays current" in
@@ -50,6 +50,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -139,24 +140,28 @@ def thumbnail(data: Path, port: int) -> None:
         return
     try:
         run(PY, TOOLS / "render_thumbnail.py", data, "--port", port)
-        run(PY, TOOLS / "make_catalog.py")
     except subprocess.CalledProcessError:
         print("thumbnail: the render failed its gate; the previous image stays")
+        return
+    # The new image needs its size and checksum in the metadata. A failure
+    # here is not a thumbnail problem, so it stops the run.
+    run(PY, TOOLS / "make_catalog.py")
 
 
-def stage_changed(data: Path, changed_dir: Path, zones: list[str]) -> None:
+def stage_changed(data: Path, work: Path, zones: list[str]) -> Path:
     """Hard-link what this run rebuilt into its own tree, for a forced upload.
 
     The uploader skips a multipart object whose size matches, so a rebuilt
     file of unchanged size would not upload. The workflow uploads this tree
     with --force instead: every file in it is new, and nothing else is in it.
     """
-    shutil.rmtree(changed_dir, ignore_errors=True)
+    changed_dir = Path(tempfile.mkdtemp(prefix="changed-", dir=work))
     rel = [Path("earthview/coverage.pmtiles")] + [
         Path(f"earthview/index/zone={z}/items.parquet") for z in zones]
     for r in rel:
         (changed_dir / r).parent.mkdir(parents=True, exist_ok=True)
         os.link(data / r, changed_dir / r)
+    return changed_dir
 
 
 def main(argv: list[str] | None = None, data: Path | None = None) -> int:
@@ -179,9 +184,6 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     state = json.loads(STATE.read_text())
     forced = parse_zones(a.force_zones)
     accepted = parse_zones(a.accept_removed_zones)
-    unknown = sorted(forced - set(state["zones"]))
-    if unknown:
-        raise SystemExit(f"--force-zones names zones the catalog does not hold: {unknown}")
 
     # 1. Probe.
     etags = probe(state)
@@ -204,6 +206,11 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     manifest = json.loads((days / "manifest.json").read_text())
     old, new = state["zones"], manifest["zones"]
     gone = sorted(set(old) - set(new))
+    # Checked against what the publisher links now, so a zone added by a run
+    # that failed to commit can be forced, and a vanished zone cannot.
+    unknown = sorted(forced - set(new))
+    if unknown:
+        raise SystemExit(f"--force-zones names zones the publisher's STAC does not hold: {unknown}")
     changed = sorted({z for z in new if old.get(z) != new[z]} | forced)
     print(f"diff: {len(changed)} zones to rebuild {changed}; {len(gone)} zones gone {gone}")
     if set(gone) - accepted:
@@ -225,6 +232,17 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     # Otherwise a zone changed or went, or the day-catalog count the README
     # states moved. The last needs new metadata but no partition rebuild.
 
+    # compute_stats.py rewrites tools/stats.json before the gates run. Keep the
+    # last good copy, so a failed run leaves the next run's decisions as they were.
+    good_stats = STATS.read_text()
+    try:
+        return rebuild(a, data, work, days, manifest, stats, changed, gone, new)
+    except BaseException:
+        STATS.write_text(good_stats)
+        raise
+
+
+def rebuild(a, data, work, days, manifest, stats, changed, gone, new) -> int:
     # 3. Rebuild the changed zones; download the rest.
     index = data / "earthview" / "index"
     for d in ("sync-items", "sync-build", "sync-index", "build"):
@@ -254,12 +272,12 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     thumbnail(data, a.port)
     run(PY, ROOT / "tests" / "run_all.py", CI_LIGHT=1)
     run(PY, ROOT / "tests" / "test_queries.py", EARTHVIEW_QUERY_LOCAL=1)
-    stage_changed(data, work / "changed", changed)
+    staged = stage_changed(data, work, changed)
 
     # 5. Record the state this catalog now reflects.
     STATE.write_text(json.dumps(manifest, indent=1) + "\n")
-    print(f"rebuilt zones {changed}; upload {work / 'changed'} with --force, then publish")
-    output(changed="true", zones=",".join(changed), changed_dir=str(work / "changed"))
+    print(f"rebuilt zones {changed}; upload {staged} with --force, then publish")
+    output(changed="true", zones=",".join(changed), changed_dir=str(staged))
     return 0
 
 

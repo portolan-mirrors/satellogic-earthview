@@ -173,6 +173,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      # The artifact is the whole regenerated catalog/, so clearing the
+      # checkout's copy first lets a removed zone item leave git too.
+      - name: Clear the generated tree
+        run: rm -rf catalog
+
       - uses: actions/download-artifact@v4
         with:
           name: synced-metadata
@@ -181,7 +186,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog tools/stats.json tools/upstream.json
+          git add -A catalog tools/stats.json tools/upstream.json
           git diff --cached --quiet && exit 0
           git commit -m "chore(sync): update from the publisher's STAC (run ${{ github.run_id }})"
           git push
