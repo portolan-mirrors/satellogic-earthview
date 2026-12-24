@@ -64,7 +64,12 @@ con.execute("""
     SELECT min(ST_XMin(geometry)) ex0, min(ST_YMin(geometry)) ey0,
            max(ST_XMax(geometry)) ex1, max(ST_YMax(geometry)) ey1 FROM tiles
 """)
-stats = {"locations": con.execute("SELECT count(*) FROM locations").fetchone()[0], "cells": {}}
+# What this archive was built from, so compute_stats.py can refuse a
+# coverage archive left over from an older index.
+stats = {"locations": con.execute("SELECT count(*) FROM locations").fetchone()[0], "cells": {},
+         "tiles": con.execute("SELECT count(*) FROM tiles").fetchone()[0],
+         "index_sizes": {f.parent.name.split("=")[1]: f.stat().st_size
+                         for f in sorted((data / "earthview" / "index").glob("zone=*/items.parquet"))}}
 
 
 def write(path: Path, sql: str, layer: str, zmin: int, zmax: int) -> int:

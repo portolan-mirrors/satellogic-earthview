@@ -211,7 +211,9 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
     unknown = sorted(forced - set(new))
     if unknown:
         raise SystemExit(f"--force-zones names zones the publisher's STAC does not hold: {unknown}")
-    changed = sorted({z for z in new if old.get(z) != new[z]} | forced)
+    # An accepted zone that is back upstream is rebuilt: its partition was
+    # deleted by hand on the strength of the removal.
+    changed = sorted({z for z in new if old.get(z) != new[z]} | forced | (accepted & set(new)))
     print(f"diff: {len(changed)} zones to rebuild {changed}; {len(gone)} zones gone {gone}")
     if set(gone) - accepted:
         raise SystemExit(
@@ -248,7 +250,8 @@ def main(argv: list[str] | None = None, data: Path | None = None) -> int:
 def rebuild(a, data, work, days, manifest, stats, changed, gone, new) -> int:
     # 3. Rebuild the changed zones; download the rest.
     index = data / "earthview" / "index"
-    for d in ("sync-items", "sync-build", "sync-index", "build"):
+    # Its own directories only: the full rebuild in AGENTS.md uses <work>/build.
+    for d in ("sync-items", "sync-build", "sync-index", "sync-coverage"):
         shutil.rmtree(work / d, ignore_errors=True)
     for z in gone:
         shutil.rmtree(index / f"zone={z}", ignore_errors=True)
@@ -269,7 +272,7 @@ def rebuild(a, data, work, days, manifest, stats, changed, gone, new) -> int:
             download(z, dst, stats["zones"][z]["file_checksum"])
 
     # 4. Regenerate and gate.
-    run(PY, TOOLS / "build_coverage.py", data, work / "build")
+    run(PY, TOOLS / "build_coverage.py", data, work / "sync-coverage")
     run(PY, TOOLS / "compute_stats.py", data, days)
     run(PY, TOOLS / "make_catalog.py")
     thumbnail(data, a.port)

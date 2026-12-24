@@ -104,6 +104,7 @@ jobs:
       # The thumbnail renderer. tools/sync.py keeps the previous image when
       # the server is down or the render fails its blank check.
       - name: Start chiitiler
+        continue-on-error: true
         run: |
           git clone -q https://github.com/Kanahiro/chiitiler /tmp/chiitiler
           git -C /tmp/chiitiler checkout -q c584f55

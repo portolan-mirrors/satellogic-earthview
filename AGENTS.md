@@ -82,6 +82,9 @@ PY=~/.local/share/uv/tools/portolan-cli/bin/python
 $PY tools/upload_data.py --confirm && $PY tools/publish.py --confirm
 ```
 
+Unset `AWS_ACCESS_KEY_ID` and friends first: these scripts prefer environment keys over the
+profile, and the profile is what points them at data.source.coop.
+
 Upload the data before the metadata that points at it. Neither script deletes.
 `portolan push` is not used. `tools/publish.py` and `tools/upload_data.py` are the
 firms-catalog versions: they prefer credentials in the environment over the profile.

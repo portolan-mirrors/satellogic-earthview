@@ -113,8 +113,12 @@ pm = data / "earthview" / "coverage.pmtiles"
 cov = data / "work-coverage-stats.json"
 if not (pm.exists() and cov.exists()):
     raise SystemExit("run tools/build_coverage.py first: coverage.pmtiles or its stats is missing")
-s["pmtiles"] = {"file_size": pm.stat().st_size, "file_checksum": multihash(pm),
-                **json.loads(cov.read_text())}
+cov_stats = json.loads(cov.read_text())
+built_from = {"tiles": cov_stats.pop("tiles", None), "index_sizes": cov_stats.pop("index_sizes", None)}
+if built_from != {"tiles": s["items"],
+                  "index_sizes": {z: d["file_size"] for z, d in zones.items()}}:
+    raise SystemExit("coverage.pmtiles was built from a different index; run tools/build_coverage.py again")
+s["pmtiles"] = {"file_size": pm.stat().st_size, "file_checksum": multihash(pm), **cov_stats}
 if set(s["pmtiles"]) != {"file_size", "file_checksum", "locations", "cells"}:
     raise SystemExit(f"unexpected coverage stats: {sorted(s['pmtiles'])}")
 if s["pmtiles"]["locations"] != s["regions"]:
