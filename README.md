@@ -45,10 +45,12 @@ archive, so a weekly check is enough to catch a new release within days.
 2. **Diff.** When a day catalog is new or changed, `tools/list_items.py` reads them all
    and records per UTM zone the item count and a SHA-256 of the sorted item hrefs. Only the
    zones whose hash moved are rebuilt. A zone that disappears stops the run, because the
-   uploaders never delete. Delete its `earthview/index/zone=<Z>/` and
-   `earthview/zone-<z>/` prefixes from the bucket by hand, edit any recipe in
-   `catalog/**/AGENTS.md` that queries it, then rerun with `--accept-removed-zones <Z>`.
-   The regenerated catalog drops the zone's item.
+   uploaders never delete. To remove a zone, first edit every recipe in
+   `catalog/**/AGENTS.md` that queries it. For 11N also rewrite the small-area example in
+   `coll_readme()` and the 11N guard in `main()` of `tools/make_catalog.py`. Merge that,
+   then delete the zone's `earthview/index/zone=<Z>/` and `earthview/zone-<z>/` prefixes
+   from the bucket by hand and rerun with `--accept-removed-zones <Z>`. The regenerated
+   catalog drops the zone's item.
 3. **Rebuild.** It fetches the item JSON of the changed zones only, builds their
    partitions, and downloads the other published partitions, each checked against the
    checksum in `tools/stats.json`. It then regenerates the coverage PMTiles, the stats, the
