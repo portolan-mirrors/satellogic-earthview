@@ -27,7 +27,7 @@ tile rows are the publisher's items, converted with no change to any value.
 | `tools/stats.json` | `tools/compute_stats.py`, from the built index |
 | `tools/upstream.json` | `tools/list_items.py` (its `manifest.json`), copied by `tools/sync.py` or by hand after a full rebuild |
 | `catalog/_assets/icon.png` | `tools/icon.py` |
-| `catalog/earthview/thumbnail.png` | the portolan-thumbnails skill (chiitiler), see below |
+| `catalog/earthview/thumbnail.png` | `tools/render_thumbnail.py` (the portolan-thumbnails skill's method, with chiitiler), see below |
 | `docs/cogeo-validation.md` | `tools/validate_cogs.py` |
 
 The `AGENTS.md` files under `catalog/` are written by hand. Every SQL fence and claim
@@ -53,7 +53,9 @@ cp $W/stac-days/manifest.json tools/upstream.json
 # 4. Generate the catalog. The thumbnail renderer reads the first run's output, so that run
 #    leaves the thumbnail out. Render it (portolan-thumbnails skill), then generate again.
 $PY tools/make_catalog.py --without-thumbnail
-#    ... render catalog/earthview/thumbnail.png ...
+#    Start chiitiler (CHIITILER_PORT=13601 CHIITILER_PROCESSES=0 CHIITILER_CACHE_METHOD=none
+#    npx tsx src/main.ts), then render, look at the image, and generate again.
+$PY tools/render_thumbnail.py $W/publish --port 13601
 $PY tools/make_catalog.py
 # 5. Validate with the data.
 $PY tools/validate_with_data.py

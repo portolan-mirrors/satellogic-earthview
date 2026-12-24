@@ -208,8 +208,10 @@ def month_match(field: str) -> list:
 STYLES = {
     "coverage": ("Imaged share of the area, and revisits", style(
         "Imaged share of the area, and revisits",
-        ["step", ["get", "coverage_pct"], "#c6dbef", 0.1, "#6baed6", 1, "#2171b5",
-         5, "#08519c", 20, "#08306b"],
+        # Breaks from the measured spread: 1-degree cells (z0-3) have a median
+        # near 2%, 0.1-degree cells (z4-9) near 34%.
+        ["step", ["get", "coverage_pct"], "#c6dbef", 1, "#6baed6", 5, "#2171b5",
+         20, "#08519c", 50, "#08306b"],
         ["step", ["get", "captures"], "#fdd49e", 2, "#fc8d59", 3, "#d7301f", 5, "#7f0000"],
     ), "Below zoom 10, cells are coloured by `coverage_pct`, an estimate of the percentage "
        "of the cell's area that EarthView locations cover. From zoom 10, each 384 m location "

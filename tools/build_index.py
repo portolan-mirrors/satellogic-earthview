@@ -116,15 +116,18 @@ def main(shards: Path, work: Path, out: Path, hrefs: Path) -> None:
     src = str(shards / "shard-*.ndjson.gz")
 
     # Guard 1: no key outside the schema at any depth, so the explicit schema
-    # below drops nothing.
-    seen = con.execute(f"""
-        SELECT json_group_structure(j::JSON)
-        FROM read_csv('{src}', columns={{'j': 'VARCHAR'}}, delim=chr(1),
-                      quote='', escape='', header=false)
-    """).fetchone()[0]
-    problems = structure_problems(json.loads(seen), EXPECTED)
+    # below drops nothing. One shard at a time: json_group_structure over all
+    # 7 million items runs out of memory.
+    problems = []
+    for shard in sorted(shards.glob("shard-*.ndjson.gz")):
+        seen = con.execute(f"""
+            SELECT json_group_structure(j::JSON)
+            FROM read_csv('{shard}', columns={{'j': 'VARCHAR'}}, delim=chr(1),
+                          quote='', escape='', header=false)
+        """).fetchone()[0]
+        problems += [f"{shard.name}: {p}" for p in structure_problems(json.loads(seen), EXPECTED)]
     if problems:
-        raise SystemExit("items outside the expected schema:\n" + "\n".join(problems))
+        raise SystemExit("items outside the expected schema:\n" + "\n".join(problems[:50]))
 
     cols = ", ".join(f"'{k}': '{v}'" for k, v in SCHEMA.items())
     props = ",\n".join(f'properties."{p}" AS "{p}"' for p in PROPS)
