@@ -163,6 +163,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: synced-metadata
+          # catalog/_assets/.gitkeep would otherwise drop out, and the commit
+          # job, which clears catalog/ first, would delete it from git.
+          include-hidden-files: true
           path: |
             catalog/
             tools/stats.json
