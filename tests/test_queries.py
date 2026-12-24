@@ -56,17 +56,21 @@ def localise(sql: str) -> str:
 
 
 def run(sql: str) -> list:
+    """Run every statement and return the rows of the last one.
+
+    Only the setup statements before the last one may return no result set.
+    An error anywhere, including while fetching the last result, propagates,
+    so a failed read never counts as an empty, passing claim check.
+    """
     con = duckdb.connect()
     try:
         con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2'")
-        rows = None
-        for stmt in duckdb.extract_statements(sql):
-            res = con.execute(stmt)
-            try:
-                rows = res.fetchall()
-            except duckdb.Error:
-                rows = None
-        return rows or []
+        statements = duckdb.extract_statements(sql)
+        if not statements:
+            raise duckdb.Error("no SQL statement found")
+        for stmt in statements[:-1]:
+            con.execute(stmt)
+        return con.execute(statements[-1]).fetchall()
     finally:
         con.close()
 
@@ -88,7 +92,9 @@ for doc in sorted(BASE.rglob("*.md")):
             errors.append(f"{where}: query failed: {exc}\n{sql.strip()[:300]}")
     for m in CLAIM.finditer(text):
         body = m.group(1)
-        sel = re.search(r"\b(SELECT|WITH)\b", body)
+        # The SQL starts at the first SELECT or WITH, in any case, so a CTE
+        # keeps its WITH and a lowercase query is not skipped.
+        sel = re.search(r"\b(SELECT|WITH)\b", body, re.IGNORECASE)
         if not sel:
             continue
         sql = localise(body[sel.start():])

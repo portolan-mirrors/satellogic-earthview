@@ -66,8 +66,8 @@ fails to sign for the proxy.
 
 ```bash
 PY=~/.local/share/uv/tools/portolan-cli/bin/python
-$PY tools/upload_data.py --confirm   # the index partitions and coverage.pmtiles
-$PY tools/publish.py --confirm       # catalog/
+# The index partitions and coverage.pmtiles first, then catalog/ only if they all uploaded.
+$PY tools/upload_data.py --confirm && $PY tools/publish.py --confirm
 ```
 
 Upload the data before the metadata that points at it. Neither script deletes.

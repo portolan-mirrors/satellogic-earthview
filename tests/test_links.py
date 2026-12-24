@@ -78,8 +78,10 @@ for path in documents:
         if not href or is_remote(href):
             continue
         # A rel:pmtiles link points at the same archive as the PMTiles asset,
-        # which lives in object storage, so it takes the same exemption.
-        if is_unpublished_data(href):
+        # which lives in object storage, so it takes the same exemption. No
+        # other link does: structural links must resolve.
+        if (link.get("rel") == "pmtiles" and CI_LIGHT
+                and href.lower().endswith(".pmtiles")):
             skipped += 1
             continue
         checked += 1
