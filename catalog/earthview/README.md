@@ -251,7 +251,8 @@ all 183 day catalogs on 2026-12-24 (the collection's `updated` time), and
 they link 7,095,985 items, the rows of this index. The first build fetched every
 item JSON with `tools/fetch_items.py`. By default a later sync fetches again only the items
 of the zones whose item list changed, and reuses the other zones' partitions unchanged. A
-maintainer can force a rebuild of named zones; the weekly-sync section below says how. `tools/build_index.py` converted the items to STAC-GeoParquet with no change
+maintainer can force a rebuild of named zones with the workflow's `force_zones` input, as
+the [source repository's README](https://github.com/portolan-mirrors/satellogic-earthview#how-this-mirror-stays-current) explains. `tools/build_index.py` converted the items to STAC-GeoParquet with no change
 to any value. It added the `bbox` covering column and split the rows by zone. The build
 fails if an item has a field outside the expected schema, if an id repeats, or if the
 partitions do not add up to the item count. For the first build, on 2026-12-24, a full
